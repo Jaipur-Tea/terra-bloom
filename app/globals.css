@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Terra Bloom design tokens.
+   Tailwind's default color and type scales are reset to `initial` below so the
+   only colors and sizes that exist in this project are the ones named here.
+   See CLAUDE.md §3.
+--------------------------------------------------------------------------- */
+
+@theme {
+  /* -- colors ------------------------------------------------------------ */
+  --color-*: initial;
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-tb-paper: #faf7f0;
+  --color-tb-ink: #1c1c1a;
+  --color-tb-maroon: #6b1f35;
+  --color-tb-gold: #c4a052;
+  --color-tb-lavender: #c7c0f0;
+  --color-tb-cream: #f5efe3;
+  --color-tb-rose: #e8c4c8;
+
+  /* -- type scale -------------------------------------------------------- */
+  --text-*: initial;
+
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.7;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 2.5rem;
+  --text-2xl--line-height: 1.15;
+  --text-3xl: 3.75rem;
+  --text-3xl--line-height: 1.05;
+  --text-4xl: 5.5rem;
+  --text-4xl--line-height: 1;
+
+  /* -- fonts ------------------------------------------------------------- */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-body: var(--font-lora), Lora, Georgia, serif;
+
+  /* -- motion ------------------------------------------------------------ */
+  --ease-tb: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-tb-paper);
+    color: var(--color-tb-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    color: var(--color-tb-maroon);
+  }
+
+  /* Visible keyboard focus on every interactive element. CLAUDE.md §1.4 */
+  :focus-visible {
+    outline: 2px solid var(--color-tb-maroon);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities
+--------------------------------------------------------------------------- */
+
+@utility measure {
+  max-width: 68ch;
+}
+
+/* Lora small caps for labels, eyebrows and the price table. CLAUDE.md §3 */
+@utility smallcaps {
+  font-family: var(--font-body);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion — transforms and animations off, site stays legible.
+   CLAUDE.md §6
+--------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

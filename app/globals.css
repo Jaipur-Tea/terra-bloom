@@ -98,6 +98,54 @@
   letter-spacing: 0.12em;
 }
 
+@layer components {
+  /* Skip to content. First focusable element on the page, visible only when
+     focused. CLAUDE.md §1.4 */
+  .tb-skip {
+    position: absolute;
+    left: 1.5rem;
+    top: 0.75rem;
+    z-index: 60;
+    padding: 0.5rem 0.875rem;
+    background-color: var(--color-tb-paper);
+    color: var(--color-tb-maroon);
+    border: 1px solid var(--color-tb-gold);
+    transform: translateY(-250%);
+    transition: transform 180ms var(--ease-tb);
+  }
+
+  .tb-skip:focus {
+    transform: translateY(0);
+  }
+
+  /* Gold underline wipe. The only hover treatment on links. CLAUDE.md §6 */
+  .tb-link {
+    position: relative;
+    display: inline-block;
+  }
+
+  .tb-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.25rem;
+    height: 1px;
+    background-color: var(--color-tb-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms var(--ease-tb);
+  }
+
+  .tb-link:hover::after,
+  .tb-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .tb-link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+}
+
 /* ---------------------------------------------------------------------------
    Reduced motion — transforms and animations off, site stays legible.
    CLAUDE.md §6
@@ -111,5 +159,12 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* The underline wipe becomes a plain underline rather than a fast wipe. */
+  .tb-link:hover::after,
+  .tb-link:focus-visible::after,
+  .tb-link[aria-current="page"]::after {
+    transform: scaleX(1);
   }
 }

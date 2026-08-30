@@ -1,0 +1,90 @@
+"use client";
+
+import DrawSVG from "@/components/motion/DrawSVG";
+import {
+  CUP_BLOOM,
+  CUP_BODY_PATHS,
+  CUP_SPRIG_PATHS,
+  CUP_VIEWBOX,
+} from "./paths";
+
+type CupMarkProps = {
+  className?: string;
+  /** Stroke-draw the mark on mount. CLAUDE.md §6.1. */
+  draw?: boolean;
+  /** With `draw`, animate once per browser session under this key. */
+  sessionKey?: string;
+  duration?: number;
+  strokeWidth?: number;
+  /** Accessible name. Omit where the mark sits beside a text label, so screen
+   *  readers do not hear the brand twice. */
+  title?: string;
+};
+
+function Bloom() {
+  return (
+    <>
+      {CUP_BLOOM.rotations.map((deg) => (
+        <path
+          key={deg}
+          d={CUP_BLOOM.petal}
+          transform={deg ? `rotate(${deg} 100 44)` : undefined}
+        />
+      ))}
+      <path d={CUP_BLOOM.centre} />
+    </>
+  );
+}
+
+/** The footed teacup mark. Inherits `currentColor`, so set text colour on a
+ *  parent rather than passing a fill. */
+export default function CupMark({
+  className,
+  draw = false,
+  sessionKey,
+  duration = 1400,
+  strokeWidth = 3,
+  title,
+}: CupMarkProps) {
+  const body = (
+    <>
+      {[...CUP_BODY_PATHS, ...CUP_SPRIG_PATHS].map((d) => (
+        <path key={d} d={d} />
+      ))}
+      <Bloom />
+    </>
+  );
+
+  if (draw) {
+    return (
+      <DrawSVG
+        viewBox={CUP_VIEWBOX}
+        className={className}
+        duration={duration}
+        sessionKey={sessionKey}
+        strokeWidth={strokeWidth}
+        title={title}
+      >
+        {body}
+      </DrawSVG>
+    );
+  }
+
+  return (
+    <svg
+      viewBox={CUP_VIEWBOX}
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
+    >
+      {title ? <title>{title}</title> : null}
+      {body}
+    </svg>
+  );
+}

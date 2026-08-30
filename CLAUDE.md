@@ -241,3 +241,5 @@ rotates, nothing parallaxes more than 40px.
 - **Stop and ask** when: a pending value blocks a decision, a design choice isn't covered
   here, or a non-negotiable would have to bend. Do not resolve ambiguity by guessing.
 - **End every session** with: what changed, what's pending, what needs the owner's input.
+- Run `npx tsc --noEmit` before reporting any stage complete. Zero type errors is a
+  condition of done.

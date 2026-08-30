@@ -1,58 +1,67 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import { useReducedMotion } from "./useReducedMotion";
+import { killAllScrollTriggers } from "./scrollTriggerRegistry";
+import { setLenisControls } from "./lenisRegistry";
 
 /**
- * Mounts Lenis smooth scroll.
+ * Mounts Lenis smooth scroll and owns ScrollTrigger teardown.
  *
- * Lenis is disabled entirely when the user prefers reduced motion, and the
- * media query is watched so toggling the OS setting takes effect without a
- * reload. What remains is native scrolling — the site must stay fully
- * navigable without this. CLAUDE.md §6.
+ * Lenis does not initialise at all under reduced motion, and it is torn down
+ * live if the setting is turned on while the page is open. What remains is
+ * native scrolling — the site must stay fully navigable without it.
+ *
+ * On every route change all GSAP ScrollTriggers are killed. CLAUDE.md §6.
  */
-export default function ScrollProvider({ children }: { children: React.ReactNode }) {
+export default function ScrollProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const reduced = useReducedMotion();
+  const pathname = usePathname();
+
   useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduced) return;
 
-    let lenis: Lenis | null = null;
-    let frame = 0;
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      autoRaf: false,
+    });
 
-    const start = () => {
-      if (lenis) return;
-      lenis = new Lenis({
-        duration: 1.1,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        wheelMultiplier: 1,
-        autoRaf: false,
-      });
-
-      const raf = (time: number) => {
-        lenis?.raf(time);
-        frame = requestAnimationFrame(raf);
-      };
+    let frame = requestAnimationFrame(function raf(time: number) {
+      lenis.raf(time);
       frame = requestAnimationFrame(raf);
-    };
+    });
 
-    const stop = () => {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-      lenis?.destroy();
-      lenis = null;
-    };
-
-    const sync = () => (query.matches ? stop() : start());
-
-    sync();
-    query.addEventListener("change", sync);
+    setLenisControls({
+      stop: () => lenis.stop(),
+      start: () => lenis.start(),
+    });
 
     return () => {
-      query.removeEventListener("change", sync);
-      stop();
+      cancelAnimationFrame(frame);
+      setLenisControls(null);
+      lenis.destroy();
     };
-  }, []);
+  }, [reduced]);
+
+  // Route change: drop every ScrollTrigger the previous page registered.
+  // No-op when GSAP was never loaded.
+  //
+  // Scroll position is deliberately left alone. The App Router already resets
+  // it on navigation, and Lenis patches window.scrollTo into a smooth animation
+  // — doing it here as well makes the two fight and lands the page part-way.
+  useEffect(() => {
+    killAllScrollTriggers();
+  }, [pathname]);
 
   return <>{children}</>;
 }

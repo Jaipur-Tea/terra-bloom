@@ -6,6 +6,9 @@
 import Image from "next/image";
 import { colorTokens, typeSteps } from "@/lib/tokens";
 import { contrast, verdict } from "@/lib/contrast";
+import Link from "next/link";
+import AccentWash from "@/components/motion/AccentWash";
+import { accentVar } from "@/content/products";
 
 const PAPER = "#FAF7F0";
 const INK = "#1C1C1A";
@@ -36,9 +39,15 @@ function Ratio({ fg, bg }: { fg: string; bg: string }) {
 
 export default function FoundationPage() {
   return (
-    <main className="mx-auto max-w-[72rem] px-6 py-16 md:px-10 md:py-24">
+    <div className="mx-auto max-w-[72rem] px-6 pt-28 pb-16 md:px-10 md:pt-32 md:pb-24">
+      <AccentWash color={accentVar.cream} />
       <header className="mb-16">
         <p className="smallcaps text-xs text-tb-ink/70">Checkpoint 1</p>
+        <p className="mt-1 text-base">
+          <Link href="/shell-preview" className="tb-link text-tb-maroon">
+            Shell preview
+          </Link>
+        </p>
         <h1 className="mt-2 text-3xl">Foundation</h1>
         <p className="measure mt-4 text-base text-tb-ink/80">
           The seven colour tokens, the seven type steps and the placeholder cup
@@ -132,10 +141,11 @@ export default function FoundationPage() {
             Body at 68ch measure, 1.7 line-height
           </p>
           <p className="measure text-base">
-            Steeped, it gives up a colour that looks closer to ink than to tea.
-            Add a squeeze of lemon and the whole cup turns, blue to violet to
-            pink, in a few seconds. It is a change in acidity, and it is the
-            reason most people meet this flower in the first place.
+            Steeped, it gives up a colour closer to ink than to anything else
+            you are likely to pour. Add a squeeze of lemon and the cup turns,
+            blue to violet to pink, in a few seconds. It is a change in
+            acidity, and it is the reason most people meet this flower in the
+            first place.
           </p>
         </div>
       </section>
@@ -180,6 +190,6 @@ export default function FoundationPage() {
           animation works with no code change.
         </p>
       </section>
-    </main>
+    </div>
   );
 }

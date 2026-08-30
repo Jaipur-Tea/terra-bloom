@@ -1,11 +1,13 @@
 /* ---------------------------------------------------------------------------
    Terra Bloom — canonical product data.
 
-   Source documents disagree on every weight and price (packaging labels read
-   20g / 50g; the Instagram collection post reads 10g and 30g at different
-   prices; MRP is blank on all labels). Nothing here is guessed. Anything the
-   owner has not confirmed is PENDING and renders as an em dash.
+   IMPORTANT: none of these products contain tea leaves. There is no
+   Camellia sinensis anywhere in the range. The collective noun is "herbal
+   infusion" or "tisane"; individually they are dried flowers and herbs. Never
+   write "tea leaves" in copy — it contradicts the caffeine-free claim, which is
+   the whole point of the range.
 
+   Anything the owner has not confirmed is PENDING and renders as an em dash.
    See CLAUDE.md §4.
 --------------------------------------------------------------------------- */
 
@@ -14,6 +16,12 @@ export type Pending = typeof PENDING;
 
 export const WHATSAPP_PRIMARY = "919413238457";
 export const WHATSAPP_SECONDARY = "919571095840";
+
+/** Display form for the numbers above. Kept beside them so they cannot drift. */
+export const WHATSAPP_NUMBERS = [
+  { digits: WHATSAPP_PRIMARY, display: "+91 94132 38457" },
+  { digits: WHATSAPP_SECONDARY, display: "+91 95710 95840" },
+] as const;
 
 export const INSTAGRAM_HANDLE = "@terrabloom_jaipur";
 export const INSTAGRAM_URL = "https://www.instagram.com/terrabloom_jaipur/";
@@ -24,16 +32,19 @@ export const BUSINESS_ADDRESS_LINES = [
   "Jaipur 302021",
 ] as const;
 
+export const CURRENCY_SYMBOL = "₹";
+
 export type Accent = "rose" | "cream" | "lavender";
 
-/** A purchasable size. `weight` and `price` stay PENDING until confirmed. */
+/** A purchasable size. Price is an integer in INR; the symbol is applied at
+ *  render, never baked into the stored value. */
 export type ProductSize = {
-  /** Stable id used in the WhatsApp message and the selector. */
+  /** Stable id, used in the selector and the WhatsApp message. */
   id: string;
   /** Human label shown in the selector. */
   label: string;
-  weight: string | Pending;
-  price: string | Pending;
+  grams: number;
+  price: number | Pending;
 };
 
 export type TastingNotes = {
@@ -44,17 +55,17 @@ export type TastingNotes = {
 };
 
 export type Brewing = {
-  temperature: string | Pending;
-  quantity: string | Pending;
-  steepTime: string | Pending;
-  resteep: string | Pending;
-};
-
-export type Ingredient = {
-  name: string;
-  /** Filename in /public/botanical, without extension. */
-  art: string;
-  note: string;
+  waterTempC: number;
+  /** How the temperature is described on the card. */
+  waterTempLabel: string;
+  quantity: string;
+  steepMinutes: string;
+  /** True when the cup should be kept covered while it steeps. The brew card
+   *  explains why: covering holds in the aromatic oils that otherwise
+   *  evaporate, and an uncovered steep gives a flatter, thinner cup. */
+  covered: boolean;
+  resteep: string;
+  note?: string;
 };
 
 export type Product = {
@@ -63,26 +74,17 @@ export type Product = {
   /** Short form for nav, cards and breadcrumbs. */
   shortName: string;
   accent: Accent;
-  /** One line, sensory, used under the hero title. */
+  /** One line, sensory, sits under the hero title. */
   tagline: string;
-  /** Prose introduction, max 68ch measure. */
+  /** Prose introduction, rendered at a 68ch measure. */
   intro: string[];
-  ingredients: Ingredient[] | Pending;
+  /** Dried flowers and herbs. PENDING until the owner confirms the blend. */
+  ingredients: string[] | Pending;
   tastingNotes: TastingNotes;
   brewing: Brewing | Pending;
   sizes: ProductSize[];
   caffeineFree: boolean;
 };
-
-/**
- * Both source documents describe exactly two sizes, but disagree on what the
- * two are (20g/50g vs 10g/30g). We render two sizes with neutral labels and a
- * PENDING weight rather than pick a side. Flagged for the owner.
- */
-const TWO_PENDING_SIZES: ProductSize[] = [
-  { id: "small", label: "Small pouch", weight: PENDING, price: PENDING },
-  { id: "large", label: "Large pouch", weight: PENDING, price: PENDING },
-];
 
 export const products: Product[] = [
   {
@@ -92,18 +94,29 @@ export const products: Product[] = [
     accent: "lavender",
     tagline: "Deep blue-violet in the pot. Pink the moment lemon meets it.",
     intro: [
-      "Butterfly pea is a climbing vine, and the part that goes into the pot is the flower alone — whole, dried, still holding its shape.",
-      "Steeped, it gives up a colour that looks closer to ink than to tea. Add a squeeze of lemon and the whole cup turns, blue to violet to pink, in a few seconds. It is a change in acidity, and it is the reason most people meet this flower in the first place.",
+      "Butterfly pea is a climbing vine, and only the flower goes into the pot — whole, dried, still holding its shape.",
+      "Steeped, it gives up a colour closer to ink than to anything else you are likely to pour. Add a squeeze of lemon and the cup turns, blue to violet to pink, in a few seconds. It is a change in acidity, and it is the reason most people meet this flower in the first place.",
     ],
-    ingredients: PENDING,
+    ingredients: ["Dried butterfly pea flowers (Clitoria ternatea)"],
     tastingNotes: {
-      flavour: "Mild and clean, faintly woody, closer to a light green tea than to a herbal blend.",
-      aroma: "Soft, earthy, a little like hay.",
+      flavour: "Mild and clean, faintly woody, with a grassy edge. It carries very little of its own.",
+      aroma: "Soft and earthy, a little like hay.",
       body: "Light.",
       liquor: "Deep blue-violet, turning pink with lemon.",
     },
-    brewing: PENDING,
-    sizes: TWO_PENDING_SIZES.map((s) => ({ ...s })),
+    brewing: {
+      waterTempC: 100,
+      waterTempLabel: "Full rolling boil",
+      quantity: "1–2 teaspoons (about 8–10 flowers) per 240 ml",
+      steepMinutes: "5",
+      covered: true,
+      resteep: "Up to three times before the flavour fades.",
+      note: "Steep closer to 10 minutes for a deeper, more saturated blue.",
+    },
+    sizes: [
+      { id: "10g", label: "10 g", grams: 10, price: 150 },
+      { id: "30g", label: "30 g", grams: 30, price: 400 },
+    ],
     caffeineFree: true,
   },
   {
@@ -116,6 +129,7 @@ export const products: Product[] = [
       "A blend built around chamomile, with rose petals, lavender and lemon balm worked through it.",
       "It is the cup we drink late, after the kitchen is quiet. Floral at the front, with the dry herbal edge lavender always brings, and a thin citrus note from the lemon balm underneath.",
     ],
+    // Multi-herb blend; the owner is confirming the exact composition.
     ingredients: PENDING,
     tastingNotes: {
       flavour: "Floral and honeyed, with a dry lavender edge and a thin lemon note beneath.",
@@ -123,8 +137,18 @@ export const products: Product[] = [
       body: "Light to medium.",
       liquor: "Pale gold, faintly pink.",
     },
-    brewing: PENDING,
-    sizes: TWO_PENDING_SIZES.map((s) => ({ ...s })),
+    brewing: {
+      waterTempC: 95,
+      waterTempLabel: "Just off the boil",
+      quantity: "2–3 teaspoons per 240 ml",
+      steepMinutes: "5–7",
+      covered: true,
+      resteep: "Once, lighter.",
+    },
+    sizes: [
+      { id: "10g", label: "10 g", grams: 10, price: 180 },
+      { id: "30g", label: "30 g", grams: 30, price: 500 },
+    ],
     caffeineFree: true,
   },
   {
@@ -132,20 +156,30 @@ export const products: Product[] = [
     name: "Premium Chamomile Tea",
     shortName: "Premium Chamomile",
     accent: "cream",
-    tagline: "Whole flower pods, single origin. No dust, no stems.",
+    tagline: "Whole flower heads, single origin. No dust, no stems.",
     intro: [
       "Chamomile on its own, and nothing else in the pouch.",
-      "These are whole flower pods rather than the broken heads and stem fragments that fill most tea bags. You can see the shape of each one before it goes into the water, and the cup that comes out is rounder and sweeter for it.",
+      "These are whole flower heads rather than the broken fragments and stem dust that fill most tea bags. You can see the shape of each one before it goes into the water, and the cup that comes out is rounder and sweeter for it.",
     ],
-    ingredients: PENDING,
+    ingredients: ["Whole dried chamomile flower heads"],
     tastingNotes: {
       flavour: "Sweet and apple-like, with a light honeyed finish.",
-      aroma: "Warm, hay-like, distinctly apple.",
+      aroma: "Warm and hay-like, distinctly apple.",
       body: "Medium.",
       liquor: "Clear golden yellow.",
     },
-    brewing: PENDING,
-    sizes: TWO_PENDING_SIZES.map((s) => ({ ...s })),
+    brewing: {
+      waterTempC: 100,
+      waterTempLabel: "Full rolling boil",
+      quantity: "2 heaped teaspoons (about 3 g) per 240 ml",
+      steepMinutes: "5–7",
+      covered: true,
+      resteep: "Once. The second cup is lighter and gentler — steep 6–8 minutes.",
+    },
+    sizes: [
+      { id: "10g", label: "10 g", grams: 10, price: 150 },
+      { id: "30g", label: "30 g", grams: 30, price: 400 },
+    ],
     caffeineFree: true,
   },
 ];
@@ -166,6 +200,22 @@ export function otherProducts(slug: string): Product[] {
 
 export function isPending(value: unknown): value is Pending {
   return value === PENDING;
+}
+
+/** Non-empty list, or null when there is nothing to render. Used so the
+ *  composition section omits itself rather than showing an empty heading. */
+export function ingredientList(product: Product): string[] | null {
+  if (isPending(product.ingredients)) return null;
+  return product.ingredients.length > 0 ? product.ingredients : null;
+}
+
+export function brewing(product: Product): Brewing | null {
+  return isPending(product.brewing) ? null : product.brewing;
+}
+
+/** Currency symbol applied here, not stored on the product. */
+export function formatPrice(price: number | Pending): string {
+  return isPending(price) ? PENDING : `${CURRENCY_SYMBOL}${price}`;
 }
 
 /** Pre-filled WhatsApp deep link. CLAUDE.md §5. */

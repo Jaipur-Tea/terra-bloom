@@ -1,9 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <!-- PLACEHOLDER. Straight-sided tumbler, slight taper.
-       The interior contour is duplicated as LIQUID_CLIP_PATH in
-       components/product/glassGeometry.ts — change both together. -->
-  <path d="M120 62A80 12 0 1 0 280 62A80 12 0 1 0 120 62Z"/>
-  <path d="M120 62L140 330"/>
-  <path d="M280 62L260 330"/>
-  <path d="M140 330C140 344 166 352 200 352C234 352 260 344 260 330"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Traced from reference/glass-source.jpeg. Centreline, five open strokes.
+       Flat-fronted tumbler: the rim is a straight line, not an ellipse, so the
+       liquid surface is a straight edge too.
+
+       The horizontal line at y=302 is the top of the base thickness. The liquid
+       clip path in components/product/glassGeometry.ts stops there, NOT at the
+       outer base at y=323 — otherwise the gradient fills the solid glass
+       bottom. Change one and you must change the other. -->
+  <path d="M119 98L280 98"/>
+  <path d="M119 98L141 312"/>
+  <path d="M280 98L258 312"/>
+  <path d="M141 312C141 319 146 323 153 323L246 323C253 323 258 319 258 312"/>
+  <path d="M139 302L260 302"/>
 </svg>

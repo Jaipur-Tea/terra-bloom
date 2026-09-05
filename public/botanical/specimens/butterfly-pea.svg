@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <!-- PLACEHOLDER. Clitoria ternatea, flower seen face on: broad notched
-       standard petal with a pale throat and radiating veins, keel below.
-       Single-weight line, no fill, every path strokeable. Final traced art
-       drops in here at the same viewBox. -->
-  <path d="M200 214C158 214 118 192 116 154C114 116 152 82 186 80C192 88 208 88 214 80C248 82 286 116 284 154C282 192 242 214 200 214Z"/>
-  <path d="M200 196C186 196 176 187 176 175C176 163 186 155 200 155C214 155 224 163 224 175C224 187 214 196 200 196Z"/>
-  <path d="M200 155L200 104"/>
-  <path d="M184 160L152 120"/>
-  <path d="M216 160L248 120"/>
-  <path d="M177 170L130 152"/>
-  <path d="M223 170L270 152"/>
-  <path d="M183 190L156 206"/>
-  <path d="M217 190L244 206"/>
-  <path d="M186 202C180 222 188 238 202 238C216 238 224 223 216 203"/>
-  <path d="M192 238L192 252"/>
-  <path d="M212 238L212 252"/>
-  <path d="M190 250C190 264 214 264 214 250"/>
-  <path d="M202 252C202 292 198 322 192 360"/>
-  <path d="M193 304C163 291 134 299 120 320C143 338 175 333 193 316"/>
-  <path d="M198 274C224 259 255 265 269 285C249 304 216 299 198 289"/>
-  <path d="M195 334C173 340 163 353 171 365C180 375 193 369 191 357"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Clitoria ternatea. Traced from reference/butterfly-pea-source.jpeg as
+       centrelines: broad two-lobed standard petal with a notch at the top, the
+       keel folded at its centre, calyx, stem and a single leaf. 12 paths. -->
+  <g data-tb="standard">
+    <path d="M200 66C182 56 148 62 124 88C98 116 92 168 108 204C124 240 160 258 200 256C240 258 276 240 292 204C308 168 302 116 276 88C252 62 218 56 200 66Z"/>
+    <path d="M200 68L200 176"/>
+  </g>
+  <g data-tb="keel">
+    <path d="M200 178C192 178 187 188 187 202C187 218 193 232 200 236C207 232 213 218 213 202C213 188 208 178 200 178Z"/>
+    <path d="M187 196C176 186 166 192 164 204C162 220 172 234 186 238"/>
+    <path d="M213 196C224 186 234 192 236 204C238 220 228 234 214 238"/>
+    <path d="M192 186C182 194 178 210 184 226"/>
+    <path d="M208 186C218 194 222 210 216 226"/>
+    <path d="M186 238C192 244 208 244 214 238"/>
+  </g>
+  <g data-tb="stem">
+    <path d="M191 244C191 258 209 258 209 244"/>
+    <path d="M200 258C198 284 186 310 166 332"/>
+    <path d="M204 306C226 288 258 274 282 272C276 296 250 314 220 316C212 314 206 310 204 306Z"/>
+    <path d="M208 308C232 300 262 288 279 274"/>
+  </g>
 </svg>

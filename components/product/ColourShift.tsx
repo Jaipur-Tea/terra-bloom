@@ -10,7 +10,7 @@ import {
 } from "react";
 import { gsap, ScrollTrigger } from "@/components/motion/gsap";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
-import { LIQUID_CLIP_PATH, LIQUID_SURFACE } from "./glassGeometry";
+import { LIQUID_BOTTOM, LIQUID_CLIP_PATH, LIQUID_TOP } from "./glassGeometry";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -134,16 +134,18 @@ function Tumbler({
             <stop offset="1" stopColor={deep} />
           </linearGradient>
         </defs>
+        {/* The clip path bounds the fill; this rect only has to cover it.
+            The tumbler is drawn flat-on, so the surface is the rect's straight
+            top edge — a meniscus ellipse would read as a drawing error. */}
         <g clipPath={`url(#clip-${id})`}>
-          <rect x="100" y="96" width="200" height="280" fill={`url(#grad-${id})`} />
+          <rect
+            x="100"
+            y={LIQUID_TOP}
+            width="200"
+            height={LIQUID_BOTTOM - LIQUID_TOP}
+            fill={`url(#grad-${id})`}
+          />
         </g>
-        <ellipse
-          cx={LIQUID_SURFACE.cx}
-          cy={LIQUID_SURFACE.cy}
-          rx={LIQUID_SURFACE.rx}
-          ry={LIQUID_SURFACE.ry}
-          fill={light}
-        />
       </svg>
       <div className="relative h-full w-full text-tb-ink">{glass}</div>
     </div>

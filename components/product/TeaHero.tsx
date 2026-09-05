@@ -14,12 +14,16 @@ type TeaHeroProps = {
    *  two: its accent sits so close to paper that the page loses its structure
    *  without the drawing carrying more of it. */
   illustrationOpacity?: number;
+  /** Widen the hero rule. Used where the accent is too close to paper to carry
+   *  the page's structure on its own, so the gold has to. */
+  goldEmphasis?: boolean;
 };
 
 export default function TeaHero({
   product,
   specimen,
   illustrationOpacity = 0.08,
+  goldEmphasis = false,
 }: TeaHeroProps) {
   const artVars = {
     "--tb-art": illustrationOpacity,
@@ -63,7 +67,11 @@ export default function TeaHero({
           className="mx-auto mt-4 max-w-[16ch] font-display text-2xl font-light tracking-[0.02em] text-tb-maroon md:text-3xl lg:mx-0 lg:text-4xl"
         />
 
-        <div className="mx-auto my-8 h-px w-16 bg-tb-gold lg:mx-0" />
+        <div
+          className={`mx-auto my-8 h-px bg-tb-gold lg:mx-0 ${
+            goldEmphasis ? "w-32" : "w-16"
+          }`}
+        />
 
         <p className="font-display text-xl font-light text-tb-ink italic">
           {product.tagline}

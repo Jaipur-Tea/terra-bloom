@@ -59,7 +59,7 @@ export default function BotanicalPlate({ specimen }: { specimen: string }) {
             <span
               key={c.label}
               className={[
-                "smallcaps absolute text-micro tracking-[0.16em] text-tb-ink/70",
+                "smallcaps absolute whitespace-nowrap text-micro tracking-[0.16em] text-tb-ink/70",
                 c.side === "left" ? "pr-3 text-right" : "pl-3 text-left",
               ].join(" ")}
               style={{

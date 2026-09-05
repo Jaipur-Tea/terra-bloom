@@ -1,23 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <!-- PLACEHOLDER. Matricaria chamomilla flower head. -->
-  <g>
-    <path d="M200 122C190 101 190 72 200 58C210 72 210 101 200 122Z"/>
-    <path d="M200 122C190 101 190 72 200 58C210 72 210 101 200 122Z" transform="rotate(30 200 150)"/>
-    <path d="M200 122C190 101 190 72 200 58C210 72 210 101 200 122Z" transform="rotate(60 200 150)"/>
-    <path d="M200 122C190 101 190 72 200 58C210 72 210 101 200 122Z" transform="rotate(90 200 150)"/>
-    <path d="M200 122C190 101 190 72 200 58C210 72 210 101 200 122Z" transform="rotate(120 200 150)"/>
-    <path d="M200 122C190 101 190 72 200 58C210 72 210 101 200 122Z" transform="rotate(150 200 150)"/>
-    <path d="M200 122C190 101 190 72 200 58C210 72 210 101 200 122Z" transform="rotate(180 200 150)"/>
-    <path d="M200 122C190 101 190 72 200 58C210 72 210 101 200 122Z" transform="rotate(210 200 150)"/>
-    <path d="M200 122C190 101 190 72 200 58C210 72 210 101 200 122Z" transform="rotate(240 200 150)"/>
-    <path d="M200 122C190 101 190 72 200 58C210 72 210 101 200 122Z" transform="rotate(270 200 150)"/>
-    <path d="M200 122C190 101 190 72 200 58C210 72 210 101 200 122Z" transform="rotate(300 200 150)"/>
-    <path d="M200 122C190 101 190 72 200 58C210 72 210 101 200 122Z" transform="rotate(330 200 150)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Matricaria chamomilla. Traced from reference/chamomile-source.jpeg as
+       centrelines: domed disc, eighteen ray florets, stem and one pinnate
+       leaf. The reference's fine petal veins are dropped deliberately — at 8%
+       hero opacity and at 64px they read as noise. 32 paths. -->
+  <g data-tb="rays">
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(20 199 114)"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(40 199 114)"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(60 199 114)"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(80 199 114)"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(100 199 114)"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(120 199 114)"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(140 199 114)"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(160 199 114)"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(180 199 114)"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(200 199 114)"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(220 199 114)"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(240 199 114)"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(260 199 114)"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(280 199 114)"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(300 199 114)"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(320 199 114)"/>
+    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(340 199 114)"/>
   </g>
-  <path d="M170 150A30 30 0 1 0 230 150A30 30 0 1 0 170 150Z"/>
-  <path d="M183 150A17 17 0 1 0 217 150A17 17 0 1 0 183 150Z"/>
-  <path d="M200 180C202 232 200 292 196 360"/>
-  <path d="M198 242C176 231 154 237 144 252C161 265 186 260 198 250"/>
-  <path d="M200 292C223 281 245 287 255 302C238 315 212 310 200 300"/>
-  <path d="M197 336C179 328 161 333 153 345C167 356 188 352 197 343"/>
+  <path data-tb="disc" d="M170 132C166 112 178 94 199 94C220 94 232 112 228 132C216 141 182 141 170 132Z"/>
+  <path data-tb="stem" d="M199 186C201 230 190 290 172 346"/>
+  <g data-tb="leaf">
+    <path d="M188 312C214 300 250 268 282 220"/>
+    <path d="M200 305Q189 294 186 286"/>
+    <path d="M215 294Q205 282 203 274"/>
+    <path d="M231 281Q222 268 221 260"/>
+    <path d="M247 267Q240 254 240 245"/>
+    <path d="M263 249Q256 236 258 227"/>
+    <path d="M277 231Q272 218 275 210"/>
+    <path d="M205 313Q216 320 218 324"/>
+    <path d="M220 302Q231 308 234 311"/>
+    <path d="M236 289Q247 294 250 296"/>
+    <path d="M252 274Q263 278 266 279"/>
+    <path d="M267 256Q278 260 282 259"/>
+    <path d="M280 238Q292 240 295 239"/>
+  </g>
 </svg>

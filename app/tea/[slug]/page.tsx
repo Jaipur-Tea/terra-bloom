@@ -10,6 +10,7 @@ import TastingNotes from "@/components/product/TastingNotes";
 import BrewCard from "@/components/product/BrewCard";
 import OrderSection from "@/components/product/OrderSection";
 import SiblingTeas from "@/components/product/SiblingTeas";
+import PullQuote from "@/components/product/PullQuote";
 import { accentVar, getProduct, otherProducts, products } from "@/content/products";
 
 /** The specimen that stands for each product in its hero. */
@@ -23,6 +24,18 @@ const HERO_SPECIMEN: Record<string, string> = {
 const HERO_ART_OPACITY: Record<string, number> = {
   "premium-chamomile": 0.12,
 };
+
+/**
+ * Premium Chamomile's accent is within a few percent of paper, so a page built
+ * to the default settings reads as undifferentiated beige. Gold carries the
+ * structure instead: a wider hero rule, and a tasting-notes band tinted harder
+ * and fenced top and bottom so it registers as a band at all.
+ */
+const CREAM_COMPENSATION = {
+  goldEmphasis: true,
+  tastingTint: 40,
+  tastingHairlines: true,
+} as const;
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -53,6 +66,7 @@ export default async function TeaPage({
   if (!product) notFound();
 
   const specimen = HERO_SPECIMEN[product.slug] ?? "chamomile";
+  const cream = product.accent === "cream";
 
   return (
     <>
@@ -62,9 +76,12 @@ export default async function TeaPage({
         product={product}
         specimen={specimen}
         illustrationOpacity={HERO_ART_OPACITY[product.slug]}
+        goldEmphasis={cream && CREAM_COMPENSATION.goldEmphasis}
       />
 
       <Introduction paragraphs={product.intro} />
+
+      {product.pullQuote ? <PullQuote text={product.pullQuote} /> : null}
 
       <Composition product={product} />
 
@@ -86,7 +103,11 @@ export default async function TeaPage({
         />
       ) : null}
 
-      <TastingNotes product={product} />
+      <TastingNotes
+        product={product}
+        tint={cream ? CREAM_COMPENSATION.tastingTint : undefined}
+        hairlines={cream && CREAM_COMPENSATION.tastingHairlines}
+      />
 
       <BrewCard product={product} />
 

@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-  <!-- PLACEHOLDER glyph. Small card mark, matching the specimen. -->
-  <path d="M100 112C74 112 52 98 51 76C50 54 72 34 92 33C95 38 105 38 108 33C128 34 150 54 149 76C148 98 126 112 100 112Z"/>
-  <path d="M100 100C91 100 85 94 85 87C85 80 91 74 100 74C109 74 115 80 115 87C115 94 109 100 100 100Z"/>
-  <path d="M100 74L100 46"/>
-  <path d="M89 78L70 56"/>
-  <path d="M111 78L130 56"/>
-  <path d="M87 104C82 118 88 130 100 130C112 130 118 118 113 104"/>
-  <path d="M100 130L100 176"/>
-  <path d="M100 152C82 142 64 148 58 162C74 173 92 165 100 154"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Simplified from specimens/butterfly-pea.svg for legibility at 64px.
+       The specimen's own proportions do not survive the reduction: scaled down,
+       its standard petal plus centre vein reads as a bisected circle and the
+       keel vanishes. So the two lobes are split by a real notch instead of a
+       vein, and the keel is enlarged until it registers. 5 paths. -->
+  <path d="M100 46C86 30 58 30 44 48C28 68 30 100 48 116C64 128 88 130 100 122"/>
+  <path d="M100 46C114 30 142 30 156 48C172 68 170 100 152 116C136 128 112 130 100 122"/>
+  <path d="M100 120C88 120 80 132 80 146C80 160 90 170 100 170C110 170 120 160 120 146C120 132 112 120 100 120Z"/>
+  <path d="M84 132C72 134 66 148 74 160"/>
+  <path d="M116 132C128 134 134 148 126 160"/>
 </svg>

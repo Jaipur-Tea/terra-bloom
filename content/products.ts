@@ -81,6 +81,9 @@ export type Product = {
   tagline: string;
   /** Prose introduction, rendered at a 68ch measure. */
   intro: string[];
+  /** One sentence set large between the introduction and the tasting notes.
+   *  Only where a page needs the weight — not a fixture of the template. */
+  pullQuote?: string;
   /** Dried flowers and herbs. PENDING until the owner confirms the blend. */
   ingredients: string[] | Pending;
   tastingNotes: TastingNotes;
@@ -98,16 +101,21 @@ export const products: Product[] = [
     tagline: "Deep blue-violet in the pot. Pink the moment lemon meets it.",
     intro: [
       "Butterfly pea is a climbing vine, and only the flower goes into the pot — whole, dried, still holding its shape.",
-      "Steeped, it gives up a colour closer to ink than to anything else you are likely to pour. Add a squeeze of lemon and the cup turns, blue to violet to pink, in a few seconds. It is a change in acidity, and it is the reason most people meet this flower in the first place.",
+      "Steeped, it gives up a colour closer to ink than to anything else you are likely to pour. Add a squeeze of lemon and the cup turns, blue to violet to pink, in a few seconds. That is a change in acidity, and it is the reason most people meet this flower in the first place.",
+      "The taste barely registers: mild, faintly earthy, a little grassy. That is the point of it. It asks nothing of the cup, so it takes lemon or honey without argument and sits under other flowers without covering them. You drink this one for how it looks and for how little it imposes.",
     ],
     ingredients: ["Dried butterfly pea flowers (Clitoria ternatea)"],
     // Two to five words each. These are labels on a plate, not prose — the
     // sensory writing lives in `intro`.
+    //
+    // PROVISIONAL. Written from botanical consensus, not from a cupping of
+    // this batch. Awaiting verification against an actual tasting before
+    // launch — see the pending list in the session summary.
     tastingNotes: {
-      flavour: "Clean, faintly woody",
-      aroma: "Soft hay and earth",
-      body: "Light",
-      liquor: "Deep blue-violet",
+      flavour: "Mild, faintly earthy",
+      aroma: "Delicate, almost neutral",
+      body: "Light and clean",
+      liquor: "Deep indigo blue",
     },
     brewing: {
       waterTempC: 100,
@@ -129,18 +137,26 @@ export const products: Product[] = [
     name: "Sleeping Beauty Mixed Herbs Tea",
     shortName: "Sleeping Beauty",
     accent: "rose",
-    tagline: "Chamomile, rose petals, lavender and lemon balm. An evening cup.",
+    tagline:
+      "Rose and chamomile at the front, a dry green note underneath, and a finish that goes on.",
     intro: [
-      "A blend built around chamomile, with rose petals, lavender and lemon balm worked through it.",
-      "It is the cup we drink late, after the kitchen is quiet. Floral at the front, with the dry herbal edge lavender always brings, and a thin citrus note from the lemon balm underneath.",
+      "Every other pouch in this range holds a single flower. This one holds four, and the balance between them is the product — chamomile as the base, rose petals across the top, lavender for the dry edge, and lemon balm underneath to stop it turning sweet.",
+      "It is the cup we make late, after the kitchen is quiet. Floral at the front, rounder in the middle than chamomile on its own, and it finishes long. Four flowers in one cup, and none of them shouting over the others.",
     ],
+    /** Sits where the composition plate would be. This page is the only one
+     *  with a hole in it, and this is a real fact rather than filler. */
+    pullQuote:
+      "The only blend in the range. Everything else here is one flower, on its own.",
     // Multi-herb blend; the owner is confirming the exact composition.
     ingredients: PENDING,
+    // PROVISIONAL, and doubly so: these assume a chamomile-and-rose-led
+    // blend. If the confirmed ingredient list contradicts that, they are
+    // rewritten. Awaiting verification against an actual cupping.
     tastingNotes: {
-      flavour: "Floral, honeyed, dry lavender",
-      aroma: "Rose first, chamomile behind",
-      body: "Light to medium",
-      liquor: "Pale gold, faintly pink",
+      flavour: "Floral, soft, honeyed",
+      aroma: "Rose and warm chamomile",
+      body: "Round and soothing",
+      liquor: "Warm rose-amber",
     },
     brewing: {
       waterTempC: 95,
@@ -167,11 +183,13 @@ export const products: Product[] = [
       "These are whole flower heads rather than the broken fragments and stem dust that fill most tea bags. You can see the shape of each one before it goes into the water, and the cup that comes out is rounder and sweeter for it.",
     ],
     ingredients: ["Whole dried chamomile flower heads"],
+    // PROVISIONAL. Written from botanical consensus, not from a cupping of
+    // this batch. Awaiting verification against an actual tasting.
     tastingNotes: {
-      flavour: "Sweet apple, light honey",
-      aroma: "Warm hay and apple",
-      body: "Medium",
-      liquor: "Clear golden yellow",
+      flavour: "Soft apple and honey",
+      aroma: "Sweet hay, warm apple",
+      body: "Light, round, gently sweet",
+      liquor: "Clear pale gold",
     },
     brewing: {
       waterTempC: 100,

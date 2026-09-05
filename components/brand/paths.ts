@@ -1,4 +1,10 @@
 /**
+ * ┌──────────────────────────────────────────────────────────────────────┐
+ * │ PAIRED FILE: /public/brand/cup.svg                                   │
+ * │ When the real ink cup mark arrives it must be pasted into BOTH this  │
+ * │ file and that one. Updating only one leaves the site half-swapped.   │
+ * └──────────────────────────────────────────────────────────────────────┘
+ *
  * The cup mark's path data, mirroring /public/brand/cup.svg exactly.
  *
  * The SVG file stays the canonical asset — it is what non-React consumers and

@@ -31,6 +31,9 @@ Violating any of these is a build failure, not a style disagreement.
 4. **Accessibility floor.** WCAG 2.2 AA contrast on all text. Visible keyboard focus rings
    on every interactive element. Semantic landmarks. All animation gated behind
    `prefers-reduced-motion`.
+   **Ink opacity on text never goes below 70%.** The 55% and 60% values originally
+   specified measure 3.57–4.40:1 and fail AA. Any future spec asking for lighter text is
+   overridden by this rule.
 5. **Performance floor.** Lighthouse mobile Performance >= 90, Accessibility 100, Best
    Practices >= 95. LCP under 2.5s on simulated 4G. This site's audience is on mid-range
    Android phones on Indian mobile networks. Desktop performance is not the target.
@@ -103,7 +106,30 @@ must verify the ratio, not assume it.
 - **Body:** Lora. 16px base, 1.7 line-height, max measure 68ch.
 - **Utility:** Lora small caps for labels, eyebrows, and the price table.
 
-Type scale (rem): 0.875 / 1 / 1.25 / 1.75 / 2.5 / 3.75 / 5.5. Do not invent sizes between.
+### Type scale — ten steps, closed
+
+Seven display steps, in rem:
+
+| Token | rem | px | Use |
+|---|---|---|---|
+| `text-xs` | 0.875 | 14 | Eyebrows, small-caps labels |
+| `text-base` | 1 | 16 | Body copy |
+| `text-lg` | 1.25 | 20 | Lede, product tagline |
+| `text-xl` | 1.75 | 28 | Smallest display size |
+| `text-2xl` | 2.5 | 40 | Section headings |
+| `text-3xl` | 3.75 | 60 | Page headings |
+| `text-4xl` | 5.5 | 88 | Hero |
+
+Three utility steps sit *below* the display scale, not between its steps:
+
+| Token | rem | px | Use |
+|---|---|---|---|
+| `text-micro` | 0.75 | 12 | Plate callouts, tasting-note labels |
+| `text-fine` | 0.8125 | 13 | Footnotes under the brew card and CTA |
+| `text-note` | 0.9375 | 15 | The covered-cup note |
+
+Do not invent sizes between the display steps. The three utility sizes below the scale are
+fixed and closed — no further additions.
 
 ### Voice
 Quiet, specific, unhurried. Short declarative sentences. Describe what something tastes,

@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="tb-cup-title" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
   <title id="tb-cup-title">Terra Bloom cup mark</title>
-  <!-- PLACEHOLDER MARK. Replaced by the final hand-drawn ink asset at this same
+  <!-- ==================================================================
+       PAIRED FILE: /components/brand/paths.ts
+       When the real ink cup mark arrives it must be pasted into BOTH this
+       file and that one. Updating only one leaves the site half-swapped.
+       ==================================================================
+
+       PLACEHOLDER MARK. Replaced by the final hand-drawn ink asset at this same
        path and viewBox. Every path is an open or closed stroke with no fill so
        it can be drawn with stroke-dasharray / stroke-dashoffset. -->
   <g data-tb="cup">

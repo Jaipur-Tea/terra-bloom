@@ -48,7 +48,7 @@ Violating any of these is a build failure, not a style disagreement.
 | Language | TypeScript, strict mode | no `any` without a comment justifying it |
 | Styling | Tailwind CSS v4 | CSS-first `@theme` config, not `tailwind.config.js` |
 | Component motion | `motion` (formerly Framer Motion) | `npm i motion`, import from `motion/react` |
-| Scroll motion | GSAP + ScrollTrigger | free tier only, no Club GreenSock plugins |
+| Scroll motion | GSAP + ScrollTrigger | All GSAP plugins permitted — free for commercial use since v3.13. SplitText, DrawSVG, MorphSVG, MotionPath available. Import only the plugins a given route actually uses; keep them out of the base bundle via the existing registry pattern. |
 | Smooth scroll | Lenis | `npm i lenis` |
 | Fonts | `next/font/google` | self-hosted at build, no runtime CDN calls |
 | Images | `next/image` | AVIF + WebP, explicit width/height, `sizes` always set |
@@ -110,6 +110,19 @@ Quiet, specific, unhurried. Short declarative sentences. Describe what something
 looks, and smells like rather than what it does for you. No exclamation marks. No "elevate
 your ritual", "indulge", "wellness journey", "curated experience", or any phrase that would
 appear on every other tea site. Sentence case for buttons and labels.
+
+**Banned phrases.** Nothing in this range contains *Camellia sinensis* — there are no tea
+leaves and no leaves of any kind. Getting this wrong contradicts the caffeine-free claim,
+which is the point of the range.
+
+- **"tea leaves"** — never. The collective noun is "herbal infusion" or "tisane";
+  individually they are dried flowers and herbs.
+- **"loose leaf"** — never, including "loose-leaf" and "loose leaf tea". The argument
+  against tea bags is made as whole flower heads versus the broken fragments and dust
+  that fill a bag, not as leaf format.
+
+The product names themselves ("Premium Chamomile Tea", "Butterfly Pea Flower Tea") are
+canonical and stay as they are. Everything else follows the rules above.
 
 ---
 
@@ -199,6 +212,12 @@ rotates, nothing parallaxes more than 40px.
 - Kill GSAP ScrollTriggers on route change (`ScrollTrigger.getAll().forEach(t => t.kill())`).
 - Disable the accent wash and any parallax below 768px.
 - Lenis must be disabled when `prefers-reduced-motion` is set.
+- The full GSAP plugin set being free (§2) does not relax any of the above. Restraint
+  still governs, and the four signature moments are still the only four.
+- **SplitText:** heading entrances only, never body copy. It must degrade to plain text
+  under `prefers-reduced-motion`, and the full string must remain intact for screen
+  readers — never leave a heading split into per-character spans that assistive
+  technology reads out letter by letter.
 
 ---
 

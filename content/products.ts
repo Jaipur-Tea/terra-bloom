@@ -1,11 +1,14 @@
 /* ---------------------------------------------------------------------------
    Terra Bloom — canonical product data.
 
-   IMPORTANT: none of these products contain tea leaves. There is no
-   Camellia sinensis anywhere in the range. The collective noun is "herbal
-   infusion" or "tisane"; individually they are dried flowers and herbs. Never
-   write "tea leaves" in copy — it contradicts the caffeine-free claim, which is
-   the whole point of the range.
+   IMPORTANT: there is no Camellia sinensis anywhere in the range, and no
+   leaves of any kind. The collective noun is "herbal infusion" or "tisane";
+   individually they are dried flowers and herbs.
+
+   Banned in copy: "tea leaves" and "loose leaf" (CLAUDE.md §3). Both
+   contradict the caffeine-free claim, which is the point of the range. The
+   case against tea bags is made as whole flower heads versus broken fragments
+   and dust — never as leaf format.
 
    Anything the owner has not confirmed is PENDING and renders as an em dash.
    See CLAUDE.md §4.

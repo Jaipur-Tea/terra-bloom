@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- PLACEHOLDER glyph. Small card mark. -->
+  <g>
+    <path d="M100 62C93 48 93 30 100 20C107 30 107 48 100 62Z"/>
+    <path d="M100 62C93 48 93 30 100 20C107 30 107 48 100 62Z" transform="rotate(45 100 84)"/>
+    <path d="M100 62C93 48 93 30 100 20C107 30 107 48 100 62Z" transform="rotate(90 100 84)"/>
+    <path d="M100 62C93 48 93 30 100 20C107 30 107 48 100 62Z" transform="rotate(135 100 84)"/>
+    <path d="M100 62C93 48 93 30 100 20C107 30 107 48 100 62Z" transform="rotate(180 100 84)"/>
+    <path d="M100 62C93 48 93 30 100 20C107 30 107 48 100 62Z" transform="rotate(225 100 84)"/>
+    <path d="M100 62C93 48 93 30 100 20C107 30 107 48 100 62Z" transform="rotate(270 100 84)"/>
+    <path d="M100 62C93 48 93 30 100 20C107 30 107 48 100 62Z" transform="rotate(315 100 84)"/>
+  </g>
+  <path d="M82 84A18 18 0 1 0 118 84A18 18 0 1 0 82 84Z"/>
+  <path d="M100 106L100 180"/>
+  <path d="M100 138C86 130 70 134 64 145C76 154 92 150 100 142"/>
+  <path d="M100 162C114 154 130 158 136 169C124 178 108 174 100 166"/>
+</svg>

@@ -25,6 +25,17 @@
   /* -- type scale -------------------------------------------------------- */
   --text-*: initial;
 
+  /* Three sub-body utility steps added in Stage 3 at the brief's explicit
+     request (callout and tasting labels 0.75, footnotes 0.8125, the brew note
+     0.9375). They sit below the display scale rather than between its steps,
+     and are named by purpose so they cannot be reached for casually. */
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.5;
+  --text-fine: 0.8125rem;
+  --text-fine--line-height: 1.6;
+  --text-note: 0.9375rem;
+  --text-note--line-height: 1.7;
+
   --text-xs: 0.875rem;
   --text-xs--line-height: 1.5;
   --text-base: 1rem;
@@ -99,6 +110,104 @@
 }
 
 @layer components {
+  /* Vertical rhythm. 12rem block on desktop, 7rem at tablet, 5rem on phones.
+     CLAUDE.md and the Stage 3 brief. */
+  .tb-section {
+    padding-block: 5rem;
+  }
+
+  @media (min-width: 768px) {
+    .tb-section {
+      padding-block: 7rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .tb-section {
+      padding-block: 12rem;
+    }
+  }
+
+  /* Text blocks sit at 12.5% from the left on desktop, aligning down the page.
+     Asymmetry over centring. */
+  .tb-offset {
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .tb-offset {
+      padding-inline: 12.5% 6rem;
+    }
+  }
+
+  /* Hero illustration. Two opacities so the drawing can be fainter on phones,
+     where it sits behind the text rather than beside it. */
+  .tb-hero-art {
+    opacity: var(--tb-art-mobile, 0.06);
+  }
+
+  @media (min-width: 1024px) {
+    .tb-hero-art {
+      opacity: var(--tb-art, 0.08);
+    }
+  }
+
+  /* The hero scroll cue: a hairline that fills and empties. */
+  @keyframes tb-cue {
+    0%,
+    100% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    45% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    55% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+    99% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+
+  .tb-cue {
+    animation: tb-cue 2.4s var(--ease-tb) infinite;
+  }
+
+  /* Primary call to action. Fill deepens and the button rises 2px. */
+  .tb-cta {
+    background-color: var(--color-tb-maroon);
+    color: var(--color-tb-paper);
+    transition:
+      background-color 180ms var(--ease-tb),
+      transform 180ms var(--ease-tb);
+  }
+
+  .tb-cta:hover {
+    background-color: color-mix(in srgb, var(--color-tb-maroon) 92%, black);
+    transform: translateY(-2px);
+  }
+
+  /* Sibling product cards. Both tints are set as custom properties by the
+     component so the hover swaps a value rather than recomputing a colour. */
+  .tb-card {
+    background-color: var(--tb-card-rest);
+    transition: background-color 240ms var(--ease-tb);
+  }
+
+  .tb-card:hover,
+  .tb-card:focus-visible {
+    background-color: var(--tb-card-hover);
+  }
+
+  .tb-card:hover .tb-link::after,
+  .tb-card:focus-visible .tb-link::after {
+    transform: scaleX(1);
+  }
+
   /* Skip to content. First focusable element on the page, visible only when
      focused. CLAUDE.md §1.4 */
   .tb-skip {
@@ -159,6 +268,16 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* The scroll cue and the CTA lift do not run at all. */
+  .tb-cue {
+    animation: none !important;
+    transform: scaleY(1);
+  }
+
+  .tb-cta:hover {
+    transform: none;
   }
 
   /* The underline wipe becomes a plain underline rather than a fast wipe. */

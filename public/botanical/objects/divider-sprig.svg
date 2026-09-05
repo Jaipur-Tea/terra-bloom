@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- PLACEHOLDER. Horizontal ornament used between sections. -->
+  <path d="M8 20L96 20"/>
+  <path d="M144 20L232 20"/>
+  <path d="M120 8C124 14 130 18 138 20C130 22 124 26 120 32C116 26 110 22 102 20C110 18 116 14 120 8Z"/>
+  <path d="M104 14C96 8 86 10 84 16C90 22 100 20 104 16"/>
+  <path d="M136 14C144 8 154 10 156 16C150 22 140 20 136 16"/>
+</svg>

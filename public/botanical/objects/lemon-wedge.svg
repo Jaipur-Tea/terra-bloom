@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- PLACEHOLDER. Half-round wedge, cut face toward the viewer. -->
+  <path d="M26 142C26 96 59 62 100 62C141 62 174 96 174 142Z"/>
+  <path d="M38 142C38 104 65 76 100 76C135 76 162 104 162 142Z"/>
+  <path d="M100 142L100 78"/>
+  <path d="M100 142L58 96"/>
+  <path d="M100 142L142 96"/>
+  <path d="M100 142L74 82"/>
+  <path d="M100 142L126 82"/>
+  <path d="M26 142L174 142"/>
+</svg>

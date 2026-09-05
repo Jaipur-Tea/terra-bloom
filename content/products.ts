@@ -101,11 +101,13 @@ export const products: Product[] = [
       "Steeped, it gives up a colour closer to ink than to anything else you are likely to pour. Add a squeeze of lemon and the cup turns, blue to violet to pink, in a few seconds. It is a change in acidity, and it is the reason most people meet this flower in the first place.",
     ],
     ingredients: ["Dried butterfly pea flowers (Clitoria ternatea)"],
+    // Two to five words each. These are labels on a plate, not prose — the
+    // sensory writing lives in `intro`.
     tastingNotes: {
-      flavour: "Mild and clean, faintly woody, with a grassy edge. It carries very little of its own.",
-      aroma: "Soft and earthy, a little like hay.",
-      body: "Light.",
-      liquor: "Deep blue-violet, turning pink with lemon.",
+      flavour: "Clean, faintly woody",
+      aroma: "Soft hay and earth",
+      body: "Light",
+      liquor: "Deep blue-violet",
     },
     brewing: {
       waterTempC: 100,
@@ -135,10 +137,10 @@ export const products: Product[] = [
     // Multi-herb blend; the owner is confirming the exact composition.
     ingredients: PENDING,
     tastingNotes: {
-      flavour: "Floral and honeyed, with a dry lavender edge and a thin lemon note beneath.",
-      aroma: "Rose and lavender first, chamomile behind them.",
-      body: "Light to medium.",
-      liquor: "Pale gold, faintly pink.",
+      flavour: "Floral, honeyed, dry lavender",
+      aroma: "Rose first, chamomile behind",
+      body: "Light to medium",
+      liquor: "Pale gold, faintly pink",
     },
     brewing: {
       waterTempC: 95,
@@ -166,10 +168,10 @@ export const products: Product[] = [
     ],
     ingredients: ["Whole dried chamomile flower heads"],
     tastingNotes: {
-      flavour: "Sweet and apple-like, with a light honeyed finish.",
-      aroma: "Warm and hay-like, distinctly apple.",
-      body: "Medium.",
-      liquor: "Clear golden yellow.",
+      flavour: "Sweet apple, light honey",
+      aroma: "Warm hay and apple",
+      body: "Medium",
+      liquor: "Clear golden yellow",
     },
     brewing: {
       waterTempC: 100,

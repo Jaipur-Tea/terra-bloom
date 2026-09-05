@@ -12,12 +12,22 @@ const useIsomorphicLayoutEffect =
 const EASE_CSS = `cubic-bezier(${TB_EASE.join(", ")})`;
 
 type DrawSVGProps = {
-  /** Path `d` strings. Supply these or `children`, not both. */
+  /** Path `d` strings. Supply these, `children`, or `html` — not more than one. */
   paths?: string[];
-  /** An inline <svg>. Every path inside is drawn. */
+  /** Inline SVG children. Every path inside is drawn. */
   children?: React.ReactNode;
+  /** Pre-serialised SVG markup, from a file read on the server. Used instead of
+   *  `children` so illustration files can be inlined without a parser. */
+  html?: string;
   viewBox?: string;
   duration?: number;
+  /** Milliseconds before drawing starts. */
+  delay?: number;
+  /** Milliseconds between paths. Defaults to spreading 40% of `duration`
+   *  across them. */
+  stagger?: number;
+  /** Wait until the element enters the viewport instead of drawing on mount. */
+  startOnView?: boolean;
   /** Draw again on every mount, ignoring sessionKey. */
   replay?: boolean;
   /** When set, the animation runs once per browser session. This is what stops
@@ -41,8 +51,12 @@ type DrawSVGProps = {
 export default function DrawSVG({
   paths,
   children,
+  html,
   viewBox = "0 0 200 200",
   duration = 1400,
+  delay = 0,
+  stagger,
+  startOnView = false,
   replay = false,
   sessionKey,
   className,
@@ -85,49 +99,90 @@ export default function DrawSVG({
       }
     }
 
-    // Each path takes 60% of the budget; the remaining 40% is spread as delay
-    // so the mark builds up rather than appearing all at once.
-    const per = duration * 0.6;
-    const gap = targets.length > 1 ? (duration * 0.4) / (targets.length - 1) : 0;
-
-    const animations = targets.map((path, i) => {
+    // Hide the strokes before paint, so nothing flashes while we wait for the
+    // element to scroll into view.
+    const lengths = targets.map((path) => {
       const length = path.getTotalLength();
       path.style.strokeDasharray = `${length}`;
       path.style.strokeDashoffset = `${length}`;
-      return path.animate(
-        [{ strokeDashoffset: `${length}` }, { strokeDashoffset: "0" }],
-        { duration: per, delay: i * gap, easing: EASE_CSS, fill: "forwards" },
-      );
+      return length;
     });
 
-    if (sessionKey) {
-      try {
-        window.sessionStorage.setItem(sessionKey, "1");
-      } catch {
-        // Non-fatal: the mark simply draws again next navigation.
+    let animations: Animation[] = [];
+    let observer: IntersectionObserver | undefined;
+
+    const run = () => {
+      // Each path takes 60% of the budget; the remaining 40% is spread as delay
+      // so the drawing builds up rather than appearing all at once.
+      const per = duration * 0.6;
+      const gap =
+        stagger ??
+        (targets.length > 1 ? (duration * 0.4) / (targets.length - 1) : 0);
+
+      animations = targets.map((path, i) =>
+        path.animate(
+          [{ strokeDashoffset: `${lengths[i]}` }, { strokeDashoffset: "0" }],
+          {
+            duration: per,
+            delay: delay + i * gap,
+            easing: EASE_CSS,
+            fill: "forwards",
+          },
+        ),
+      );
+
+      if (sessionKey) {
+        try {
+          window.sessionStorage.setItem(sessionKey, "1");
+        } catch {
+          // Non-fatal: the mark simply draws again next navigation.
+        }
       }
+    };
+
+    if (startOnView && typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          observer?.disconnect();
+          run();
+        },
+        { threshold: 0.15 },
+      );
+      observer.observe(svg);
+    } else {
+      run();
     }
 
     return () => {
+      observer?.disconnect();
       for (const a of animations) a.cancel();
       finish();
     };
-  }, [reduced, duration, replay, sessionKey]);
+  }, [reduced, duration, delay, stagger, startOnView, replay, sessionKey]);
+
+  const shared = {
+    ref,
+    viewBox,
+    className,
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    role: title ? ("img" as const) : undefined,
+    "aria-hidden": title ? undefined : true,
+    focusable: "false",
+  } satisfies React.SVGProps<SVGSVGElement> & { ref: typeof ref };
+
+  // React forbids children alongside dangerouslySetInnerHTML, so the two
+  // sources are mutually exclusive branches rather than one tree.
+  if (html !== undefined) {
+    return <svg {...shared} dangerouslySetInnerHTML={{ __html: html }} />;
+  }
 
   return (
-    <svg
-      ref={ref}
-      viewBox={viewBox}
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      role={title ? "img" : undefined}
-      aria-hidden={title ? undefined : true}
-      focusable="false"
-    >
+    <svg {...shared}>
       {title ? <title>{title}</title> : null}
       {paths?.map((d, i) => <path key={i} d={d} />)}
       {children}

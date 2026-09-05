@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- PLACEHOLDER glyph. A blend: rose bloom with a lavender sprig behind. -->
+  <path d="M62 78C62 52 79 34 100 34C121 34 138 52 138 78C138 100 121 112 100 112C79 112 62 100 62 78Z"/>
+  <path d="M76 80C76 60 87 48 100 48C113 48 124 60 124 80C124 95 113 102 100 102C87 102 76 95 76 80Z"/>
+  <path d="M89 82C89 70 94 63 100 63C106 63 111 70 111 82C111 91 106 94 100 94C94 94 89 91 89 82Z"/>
+  <path d="M100 112L100 180"/>
+  <path d="M100 140C82 130 62 136 55 150C70 161 90 155 100 145"/>
+  <path d="M156 60C150 48 156 36 162 44C166 52 162 58 156 60Z"/>
+  <path d="M154 76C146 68 134 72 132 80C135 88 147 87 154 82"/>
+  <path d="M158 76C166 68 178 72 180 80C177 88 165 87 158 82"/>
+  <path d="M156 58L156 130"/>
+</svg>

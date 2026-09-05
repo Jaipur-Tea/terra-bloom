@@ -18,6 +18,10 @@ let lastWashedPath: string | null = null;
 type AccentWashProps = {
   /** Any CSS colour. Pass the incoming page's accent. */
   color: string;
+  /** Length of the sweep. The fade that follows is half this again, so the
+   *  total is 1.5x. Shortened from 600 to 400 after seeing it between two real
+   *  tea pages: at 600 the incoming hero was a flat slab of accent for a full
+   *  900ms, which read as a page load rather than a transition. */
   duration?: number;
 };
 
@@ -34,7 +38,7 @@ type AccentWashProps = {
  * state is a plain inline `scaleX(0)`, so nothing is visible if the animation
  * never runs.
  */
-export default function AccentWash({ color, duration = 600 }: AccentWashProps) {
+export default function AccentWash({ color, duration = 400 }: AccentWashProps) {
   const reduced = useReducedMotion();
   const isDesktop = useIsDesktop();
   const pathname = usePathname();

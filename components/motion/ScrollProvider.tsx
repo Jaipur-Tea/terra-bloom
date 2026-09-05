@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
@@ -56,10 +56,18 @@ export default function ScrollProvider({
   // Route change: drop every ScrollTrigger the previous page registered.
   // No-op when GSAP was never loaded.
   //
+  // The first run is skipped deliberately. Layout effects run before passive
+  // ones, so a page that registers its triggers in a layout effect has already
+  // done so by the time this fires on mount — killing them here would destroy
+  // the triggers of the page we just arrived on.
+  //
   // Scroll position is deliberately left alone. The App Router already resets
   // it on navigation, and Lenis patches window.scrollTo into a smooth animation
   // — doing it here as well makes the two fight and lands the page part-way.
+  const previousPath = useRef(pathname);
   useEffect(() => {
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
     killAllScrollTriggers();
   }, [pathname]);
 

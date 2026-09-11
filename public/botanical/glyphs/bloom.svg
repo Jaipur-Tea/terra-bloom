@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Pillar glyph. Sits at 24px inside a 56px circle, so it is five lobes and
+       a centre and nothing else. Anything finer turns to mud at that size. -->
+  <path d="M100 30C117 30 130 43 130 59C130 75 116 85 100 85C84 85 70 75 70 59C70 43 83 30 100 30Z"/>
+  <path d="M100 30C117 30 130 43 130 59C130 75 116 85 100 85C84 85 70 75 70 59C70 43 83 30 100 30Z" transform="rotate(72 100 100)"/>
+  <path d="M100 30C117 30 130 43 130 59C130 75 116 85 100 85C84 85 70 75 70 59C70 43 83 30 100 30Z" transform="rotate(144 100 100)"/>
+  <path d="M100 30C117 30 130 43 130 59C130 75 116 85 100 85C84 85 70 75 70 59C70 43 83 30 100 30Z" transform="rotate(216 100 100)"/>
+  <path d="M100 30C117 30 130 43 130 59C130 75 116 85 100 85C84 85 70 75 70 59C70 43 83 30 100 30Z" transform="rotate(288 100 100)"/>
+  <path d="M84 100A16 16 0 1 0 116 100A16 16 0 1 0 84 100Z"/>
+</svg>

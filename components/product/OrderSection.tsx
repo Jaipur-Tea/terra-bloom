@@ -122,6 +122,8 @@ export default function OrderSection({ product }: { product: Product }) {
 
         <a
           href={whatsappOrderHref(product, size)}
+          target="_blank"
+          rel="noopener noreferrer"
           className="tb-cta mt-4 inline-block w-full rounded-[2px] px-10 py-[1.125rem] text-center font-body text-base font-medium min-[480px]:w-auto"
         >
           Order on WhatsApp

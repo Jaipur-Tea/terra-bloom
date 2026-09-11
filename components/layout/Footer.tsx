@@ -32,6 +32,8 @@ export default function Footer() {
               <li key={n.digits}>
                 <a
                   href={whatsappHref(n.digits)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="tb-link text-base text-tb-ink"
                 >
                   {n.display}
@@ -41,6 +43,8 @@ export default function Footer() {
             <li>
               <a
                 href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="tb-link text-base text-tb-ink"
               >
                 {INSTAGRAM_HANDLE}

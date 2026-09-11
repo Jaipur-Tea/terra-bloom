@@ -236,6 +236,17 @@ export function brewing(product: Product): Brewing | null {
   return isPending(product.brewing) ? null : product.brewing;
 }
 
+/** The lowest confirmed price across a product's sizes, for "From ₹150" on
+ *  cards. Returns null when every size is still PENDING, so the caller can
+ *  omit the line rather than print an em dash where a price should be. */
+export function fromPrice(product: Product): string | null {
+  const known = product.sizes
+    .map((s) => s.price)
+    .filter((p): p is number => typeof p === "number");
+  if (known.length === 0) return null;
+  return `${CURRENCY_SYMBOL}${Math.min(...known)}`;
+}
+
 /** Currency symbol applied here, not stored on the product. */
 export function formatPrice(price: number | Pending): string {
   return isPending(price) ? PENDING : `${CURRENCY_SYMBOL}${price}`;

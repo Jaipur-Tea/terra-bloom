@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Pillar glyph. Not the brand cup mark — that one is footed and botanical
-       and illegible at 24px. This is the plainest possible cup. -->
-  <path d="M48 62L140 62"/>
-  <path d="M52 62C52 118 70 150 94 150C118 150 136 118 136 62"/>
-  <path d="M140 80C162 76 176 92 170 110C164 126 150 130 136 126"/>
-</svg>

@@ -2,17 +2,26 @@ import Specimen from "@/components/botanical/Specimen";
 import Reveal from "@/components/motion/Reveal";
 
 /**
- * Four marks, four words. No heading, no explanatory copy.
+ * Three marks, three words. No heading, no explanatory copy.
  *
- * Every label here is something the project can actually evidence from
- * content/products.ts. See the note in app/page.tsx about the labels this
- * replaced.
+ * ─────────────────────────────────────────────────────────────────────────
+ * THESE LABELS ARE THE OWNER'S AND MATCH THE PACKAGING EXACTLY.
+ *
+ * They were queried once against CLAUDE.md §1.3 — "Antioxidants-rich" is a
+ * nutrient-content claim and "Microplastics-free" is a packaging claim, and at
+ * the time of writing the project holds no compositional or packaging data to
+ * substantiate either (Sleeping Beauty's `ingredients` is still PENDING). The
+ * owner reviewed that and instructed that the packaging wording be restored
+ * verbatim. That is their call to make.
+ *
+ * Do not "fix" these in a later pass. If they need to change, it is a decision
+ * for the owner, not a lint.
+ * ─────────────────────────────────────────────────────────────────────────
  */
 const PILLARS = [
-  { glyph: "bloom", label: "Whole flowers" },
+  { glyph: "bloom", label: "Antioxidants-rich" },
   { glyph: "drop", label: "Caffeine-free" },
-  { glyph: "pouch", label: "Loose in the pouch" },
-  { glyph: "cup", label: "Small batch" },
+  { glyph: "pouch", label: "Microplastics-free" },
 ] as const;
 
 /** Milliseconds between each glyph starting to draw. */
@@ -21,12 +30,14 @@ const GLYPH_STAGGER = 120;
 export default function Pillars() {
   return (
     <section className="tb-section bg-tb-paper" aria-label="What is in the packet">
-      <div className="mx-auto max-w-[76rem] px-6 md:px-10">
+      {/* Narrower than the page container: across the full 76rem three marks
+          read as three lonely items rather than one group. */}
+      <div className="mx-auto max-w-[56rem] px-6 md:px-10">
         <Reveal
           as="ul"
           itemAs="li"
           stagger={GLYPH_STAGGER}
-          className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid grid-cols-1 gap-12 md:grid-cols-3"
         >
           {PILLARS.map((pillar, i) => (
             <div key={pillar.label} className="flex flex-col items-center text-center">

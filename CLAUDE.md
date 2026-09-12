@@ -182,6 +182,17 @@ Ingredient lists, brew temperature, steep time, grams per cup, and re-steep coun
 pending. Structure the fields, leave them `PENDING`, render the sections gracefully when
 empty (omit the section entirely rather than showing an empty heading).
 
+### The three pillar labels — settled, do not reopen
+
+The home page pillars read **Antioxidants-rich**, **Caffeine-free**, **Microplastics-free**.
+
+These are owner-mandated copy, reproduced from Terra Bloom's physical packaging. They were
+queried against §1.3, reviewed by the owner, and confirmed. **They are exempt from §1.3.**
+
+They are not to be rewritten, softened, reordered, or flagged again. This is a settled
+decision, not an oversight to correct. `components/sections/Pillars.tsx` carries the same
+note at the point of edit.
+
 ---
 
 ## 5. Ordering — WhatsApp only

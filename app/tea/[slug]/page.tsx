@@ -48,7 +48,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const product = getProduct(slug);
-  if (!product) return {};
+  // Unknown slug: hand over to app/not-found.tsx, title included.
+  if (!product) notFound();
 
   return {
     title: `${product.name} — Terra Bloom`,

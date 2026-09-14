@@ -140,8 +140,10 @@ export const products: Product[] = [
     tagline:
       "Rose and chamomile at the front, a dry green note underneath, and a finish that goes on.",
     intro: [
-      "Every other pouch in this range holds a single flower. This one holds four, and the balance between them is the product — chamomile as the base, rose petals across the top, lavender for the dry edge, and lemon balm underneath to stop it turning sweet.",
-      "It is the cup we make late, after the kitchen is quiet. Floral at the front, rounder in the middle than chamomile on its own, and it finishes long. Four flowers in one cup, and none of them shouting over the others.",
+      // Names no ingredient and gives no count: the blend is PENDING until the
+      // owner confirms it. Do not reintroduce either before `ingredients` is set.
+      "Every other pouch in this range holds a single flower. This one is a blend, and the balance inside it is the product — each part there to round off another, so the cup never turns sweet or thin.",
+      "It is the cup we make late, after the kitchen is quiet. Floral at the front, rounder in the middle than any single flower on its own, and it finishes long. Several things in one cup, and none of them shouting over the others.",
     ],
     /** Sits where the composition plate would be. This page is the only one
      *  with a hole in it, and this is a real fact rather than filler. */

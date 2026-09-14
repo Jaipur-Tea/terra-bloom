@@ -100,12 +100,12 @@ export default function DrawSVG({
     }
 
     // Hide the strokes before paint, so nothing flashes while we wait for the
-    // element to scroll into view.
-    const lengths = targets.map((path) => {
-      const length = path.getTotalLength();
-      path.style.strokeDasharray = `${length}`;
-      path.style.strokeDashoffset = `${length}`;
-      return length;
+    // element to scroll into view. Every length is read before any style is
+    // written: interleaving the two forced a fresh layout for each path.
+    const lengths = targets.map((path) => path.getTotalLength());
+    targets.forEach((path, i) => {
+      path.style.strokeDasharray = `${lengths[i]}`;
+      path.style.strokeDashoffset = `${lengths[i]}`;
     });
 
     let animations: Animation[] = [];

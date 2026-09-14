@@ -2,7 +2,7 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { setScrollTriggerKiller } from "./scrollTriggerRegistry";
+import { setScrollTriggerSweeper } from "./scrollTriggerRegistry";
 
 /**
  * Every GSAP plugin is permitted — all of them have been free for commercial
@@ -17,8 +17,12 @@ import { setScrollTriggerKiller } from "./scrollTriggerRegistry";
  */
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
-  setScrollTriggerKiller(() => {
-    ScrollTrigger.getAll().forEach((t) => t.kill());
+  // Orphans only: a trigger whose element has left the document. A trigger
+  // with no element cannot be judged and is left to its owner.
+  setScrollTriggerSweeper(() => {
+    ScrollTrigger.getAll().forEach((t) => {
+      if (t.trigger instanceof Element && !t.trigger.isConnected) t.kill();
+    });
   });
 }
 

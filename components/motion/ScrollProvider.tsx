@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { useReducedMotion } from "./useReducedMotion";
-import { killAllScrollTriggers } from "./scrollTriggerRegistry";
+import { killOrphanedScrollTriggers } from "./scrollTriggerRegistry";
 import { setLenisControls } from "./lenisRegistry";
 
 /**
@@ -15,7 +15,8 @@ import { setLenisControls } from "./lenisRegistry";
  * live if the setting is turned on while the page is open. What remains is
  * native scrolling — the site must stay fully navigable without it.
  *
- * On every route change all GSAP ScrollTriggers are killed. CLAUDE.md §6.
+ * On every route change, ScrollTriggers left behind by the previous page are
+ * killed. CLAUDE.md §6.
  */
 export default function ScrollProvider({
   children,
@@ -53,22 +54,22 @@ export default function ScrollProvider({
     };
   }, [reduced]);
 
-  // Route change: drop every ScrollTrigger the previous page registered.
+  // Route change: sweep up ScrollTriggers whose element has left the page.
   // No-op when GSAP was never loaded.
   //
-  // The first run is skipped deliberately. Layout effects run before passive
-  // ones, so a page that registers its triggers in a layout effect has already
-  // done so by the time this fires on mount — killing them here would destroy
-  // the triggers of the page we just arrived on.
+  // Ownership lives with the component. Whatever creates a trigger reverts it
+  // on unmount (gsap.context / gsap.matchMedia), and a route change unmounts the
+  // old page. This sweep is only the safety net for one that did not, and it
+  // never touches a trigger whose element is still in the document — so it is
+  // correct on mount and correct whichever order React runs this effect in
+  // relative to the new page's own. Killing *every* trigger here destroyed the
+  // incoming page's pin: first on mount, then on every later navigation.
   //
   // Scroll position is deliberately left alone. The App Router already resets
   // it on navigation, and Lenis patches window.scrollTo into a smooth animation
   // — doing it here as well makes the two fight and lands the page part-way.
-  const previousPath = useRef(pathname);
   useEffect(() => {
-    if (previousPath.current === pathname) return;
-    previousPath.current = pathname;
-    killAllScrollTriggers();
+    killOrphanedScrollTriggers();
   }, [pathname]);
 
   return <>{children}</>;

@@ -74,7 +74,12 @@ export default function Ritual() {
               <li key={step.number}>
                 <Reveal delay={i * 2 * BEAT}>
                   <div className="text-center">
-                    <p className="font-display text-3xl font-light text-tb-gold/40">
+                    {/* Decorative: the list order and the step names already
+                        carry the sequence, so assistive technology skips it. */}
+                    <p
+                      aria-hidden="true"
+                      className="font-display text-3xl font-light text-tb-gold/40"
+                    >
                       {step.number}
                     </p>
                     <h3 className="mt-4 font-display text-xl font-medium text-tb-maroon">

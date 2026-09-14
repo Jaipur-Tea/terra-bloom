@@ -249,6 +249,7 @@ export default function ColourShift({ glass, lemon }: ColourShiftProps) {
 
         <div
           aria-hidden="true"
+          data-tb-lemon=""
           className="pointer-events-none absolute top-[6%] right-0 w-[88px] text-tb-ink md:right-[4%] md:w-[132px]"
           style={{
             opacity: "var(--tb-lemon-opacity)",
@@ -261,11 +262,13 @@ export default function ColourShift({ glass, lemon }: ColourShiftProps) {
 
       {/* All three captions occupy the same box, so nothing reflows as they
           cross over. The text is present for assistive technology throughout —
-          this is a visual sequence, not three separate facts. */}
-      <div className="relative mt-12 h-24 w-full max-w-[34rem] md:mt-16">
+          this is a visual sequence, not three separate facts. Without
+          JavaScript the root layout's <noscript> styles stack them instead. */}
+      <div data-tb-captions="" className="relative mt-12 h-24 w-full max-w-[34rem] md:mt-16">
         {CAPTIONS.map((caption, i) => (
           <p
             key={caption}
+            data-tb-caption=""
             className="absolute inset-x-0 top-0 text-center font-display text-xl font-light text-tb-ink md:text-2xl"
             style={{ opacity: `var(--tb-cap-${i + 1})` }}
           >

@@ -24,6 +24,18 @@ const lora = Lora({
   display: "swap",
 });
 
+/**
+ * Only browsers with JavaScript disabled apply this. The server renders
+ * entrance animations and the colour-shift captions in their starting state —
+ * hidden — and without JavaScript nothing ever moves them on. `!important` is
+ * what lets a stylesheet beat those inline styles.
+ */
+const NO_SCRIPT_CSS =
+  "[data-tb-reveal],[data-tb-lemon]{opacity:1!important;transform:none!important}" +
+  "[data-tb-captions]{height:auto!important}" +
+  "[data-tb-caption]{position:static!important;opacity:1!important}" +
+  "[data-tb-caption]+[data-tb-caption]{margin-top:1rem}";
+
 export const metadata: Metadata = {
   title: "Terra Bloom",
   description: "Small-batch herbal infusions from Jaipur.",
@@ -35,6 +47,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${cormorant.variable} ${lora.variable}`}>
       <body>
+        <noscript>
+          <style>{NO_SCRIPT_CSS}</style>
+        </noscript>
         <ScrollProvider>
           <Header />
           <main id="main">{children}</main>

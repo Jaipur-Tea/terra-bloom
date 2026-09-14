@@ -51,6 +51,10 @@ const item: Variants = {
  * Under reduced motion the children render immediately at full opacity with no
  * transform and no observer — not a zero-duration animation, but no animation
  * at all.
+ *
+ * The server renders the hidden state inline. `data-tb-reveal` marks every
+ * element that starts hidden, so the root layout's <noscript> styles can show
+ * them when JavaScript never runs.
  */
 export default function Reveal({
   children,
@@ -94,6 +98,7 @@ export default function Reveal({
   if (stagger === undefined) {
     return (
       <Wrapper
+        data-tb-reveal=""
         className={className}
         initial="hidden"
         whileInView="visible"
@@ -116,7 +121,7 @@ export default function Reveal({
     >
       {Children.map(children, (child, i) =>
         isValidElement(child) ? (
-          <Item key={i} variants={item}>
+          <Item key={i} data-tb-reveal="" variants={item}>
             {child}
           </Item>
         ) : (

@@ -215,6 +215,38 @@ export const accentVar: Record<Accent, string> = {
   lavender: "var(--color-tb-lavender)",
 };
 
+/** Glyph per product slug, shared across collection and sibling cards. */
+export const PRODUCT_GLYPH: Record<string, string> = {
+  "butterfly-pea": "butterfly-pea",
+  "premium-chamomile": "chamomile",
+  "sleeping-beauty": "sleeping-beauty",
+};
+
+/** Liquor colour swatch and default steep parameters per slug. */
+export const PRODUCT_LIQUOR_SWATCH: Record<
+  string,
+  { hex: string; label: string; steepShort: string; defaultSteepSeconds: number }
+> = {
+  "butterfly-pea": {
+    hex: "#2E2A6B",
+    label: "Deep indigo",
+    steepShort: "5 min · 100°C",
+    defaultSteepSeconds: 300,
+  },
+  "sleeping-beauty": {
+    hex: "#C48F5A",
+    label: "Rose-amber",
+    steepShort: "5–7 min · 95°C",
+    defaultSteepSeconds: 360,
+  },
+  "premium-chamomile": {
+    hex: "#D9B35F",
+    label: "Pale gold",
+    steepShort: "5–7 min · 100°C",
+    defaultSteepSeconds: 360,
+  },
+};
+
 export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
 }
@@ -238,20 +270,42 @@ export function brewing(product: Product): Brewing | null {
   return isPending(product.brewing) ? null : product.brewing;
 }
 
+/** Guard against PENDING values when formatting brewing temperature/time. */
+export function formatBrewWater(brew: Brewing): string | null {
+  if (
+    !brew.waterTempLabel ||
+    isPending(brew.waterTempLabel) ||
+    !Number.isFinite(brew.waterTempC) ||
+    brew.waterTempC <= 0
+  ) {
+    return null;
+  }
+  return `${brew.waterTempLabel} · ${brew.waterTempC}°C`;
+}
+
+export function formatBrewSteep(brew: Brewing): string | null {
+  if (!brew.steepMinutes || isPending(brew.steepMinutes)) {
+    return null;
+  }
+  return `${brew.steepMinutes} minutes`;
+}
+
+function isValidPrice(price: unknown): price is number {
+  return typeof price === "number" && Number.isFinite(price) && price > 0;
+}
+
 /** The lowest confirmed price across a product's sizes, for "From ₹150" on
- *  cards. Returns null when every size is still PENDING, so the caller can
- *  omit the line rather than print an em dash where a price should be. */
+ *  cards. Returns null when every size is still PENDING or invalid, so the
+ *  caller can omit the line rather than print an em dash or bogus number. */
 export function fromPrice(product: Product): string | null {
-  const known = product.sizes
-    .map((s) => s.price)
-    .filter((p): p is number => typeof p === "number");
+  const known = product.sizes.map((s) => s.price).filter(isValidPrice);
   if (known.length === 0) return null;
   return `${CURRENCY_SYMBOL}${Math.min(...known)}`;
 }
 
 /** Currency symbol applied here, not stored on the product. */
 export function formatPrice(price: number | Pending): string {
-  return isPending(price) ? PENDING : `${CURRENCY_SYMBOL}${price}`;
+  return isValidPrice(price) ? `${CURRENCY_SYMBOL}${price}` : PENDING;
 }
 
 /** Pre-filled WhatsApp deep link. CLAUDE.md §5. */

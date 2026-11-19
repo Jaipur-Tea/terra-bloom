@@ -1,11 +1,10 @@
 import Specimen from "@/components/botanical/Specimen";
 import Reveal from "@/components/motion/Reveal";
 
-/** One paragraph, offset to the left rather than centred, under a small
- *  botanical divider. One idea per screen. */
+/** Left-offset editorial introduction under a botanical divider. */
 export default function Introduction({ paragraphs }: { paragraphs: string[] }) {
   return (
-    <section className="tb-section bg-tb-paper">
+    <section className="bg-tb-paper py-8 lg:py-10">
       <div className="tb-offset">
         <Reveal>
           <div>
@@ -14,9 +13,12 @@ export default function Introduction({ paragraphs }: { paragraphs: string[] }) {
               name="divider-sprig"
               className="h-6 w-36 text-tb-gold"
             />
-            <div className="measure mt-12 space-y-6">
+            <div className="measure mt-5 space-y-3.5">
               {paragraphs.map((text) => (
-                <p key={text} className="text-lg leading-[1.8] text-tb-ink">
+                <p
+                  key={text}
+                  className="text-base leading-[1.7] text-tb-ink lg:text-lg"
+                >
                   {text}
                 </p>
               ))}

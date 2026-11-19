@@ -8,20 +8,10 @@ import {
 } from "./callouts";
 
 /**
- * A single specimen at plate scale with hairline callouts running out into the
- * margins — a herbarium plate, where the drawing is the subject and the labels
- * are annotation.
- *
- * The specimen draws first; the callout lines follow, staggered 120ms, once the
- * plate has entered the viewport.
- *
- * Below `md` the margins are about 70px wide, and no label fits there at the
- * smallest type step without either wrapping or running off the screen. So on
- * phones the plate uses a numbered key instead, as printed herbarium plates do:
- * each line ends at a numeral, and the labels are listed under the drawing.
+ * Herbarium plate with gold leader lines and desktop margin callouts,
+ * switching to a numbered key below `md` so labels never clip on phones.
  */
-
-const SPECIMEN_DRAW_MS = 1800;
+const SPECIMEN_DRAW_MS = 950;
 
 const LABEL = "smallcaps text-micro tracking-[0.16em] text-tb-ink/70";
 
@@ -31,7 +21,7 @@ export default function BotanicalPlate({ specimen }: { specimen: string }) {
   return (
     <>
       <div
-        className="relative mx-auto w-full max-w-[46rem]"
+        className="relative mx-auto w-full max-w-[30rem]"
         style={{ aspectRatio: `${PLATE_WIDTH} / ${PLATE_HEIGHT}` }}
       >
         {/* The drawing occupies the centre 400x400 of the 700x440 plate. */}
@@ -58,9 +48,9 @@ export default function BotanicalPlate({ specimen }: { specimen: string }) {
               className="absolute inset-0 h-full w-full text-tb-gold"
               strokeWidth={1}
               startOnView
-              delay={SPECIMEN_DRAW_MS * 0.55}
-              duration={520}
-              stagger={120}
+              delay={280}
+              duration={340}
+              stagger={65}
             />
 
             {callouts.map((c, i) => (
@@ -69,7 +59,9 @@ export default function BotanicalPlate({ specimen }: { specimen: string }) {
                 className={[
                   LABEL,
                   "absolute whitespace-nowrap",
-                  c.side === "left" ? "pr-2 text-right md:pr-3" : "pl-2 text-left md:pl-3",
+                  c.side === "left"
+                    ? "pr-2 text-right md:pr-3"
+                    : "pl-2 text-left md:pl-3",
                 ].join(" ")}
                 style={{
                   left: `${(c.to[0] / PLATE_WIDTH) * 100}%`,
@@ -92,7 +84,7 @@ export default function BotanicalPlate({ specimen }: { specimen: string }) {
       </div>
 
       {callouts.length > 0 ? (
-        <ol className="mx-auto mt-8 flex max-w-[46rem] flex-wrap justify-center gap-x-6 gap-y-2 md:hidden">
+        <ol className="mx-auto mt-4 flex max-w-[30rem] flex-wrap justify-center gap-x-6 gap-y-2 md:hidden">
           {callouts.map((c, i) => (
             <li key={c.label} className={`${LABEL} whitespace-nowrap`}>
               <span aria-hidden="true">{i + 1}</span>

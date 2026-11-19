@@ -1,13 +1,10 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useRef } from "react";
+import { escapeXml } from "@/lib/xml";
+import { useIsomorphicLayoutEffect } from "./hooks";
 import { useReducedMotion } from "./useReducedMotion";
 import { TB_EASE } from "./Reveal";
-
-/** useLayoutEffect warns during SSR; the dash setup must run before paint on
- *  the client so the finished art never flashes. */
-const useIsomorphicLayoutEffect =
-  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 const EASE_CSS = `cubic-bezier(${TB_EASE.join(", ")})`;
 
@@ -178,7 +175,14 @@ export default function DrawSVG({
   // React forbids children alongside dangerouslySetInnerHTML, so the two
   // sources are mutually exclusive branches rather than one tree.
   if (html !== undefined) {
-    return <svg {...shared} dangerouslySetInnerHTML={{ __html: html }} />;
+    return (
+      <svg
+        {...shared}
+        dangerouslySetInnerHTML={{
+          __html: title ? `<title>${escapeXml(title)}</title>${html}` : html,
+        }}
+      />
+    );
   }
 
   return (

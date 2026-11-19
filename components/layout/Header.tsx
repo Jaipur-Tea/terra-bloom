@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import CupMark from "@/components/brand/CupMark";
+import { useScrolledPast } from "@/components/motion/hooks";
 import MobileNav from "./MobileNav";
 import { NAV_LINKS } from "./nav-links";
 
@@ -12,30 +12,12 @@ import { NAV_LINKS } from "./nav-links";
 const SCROLL_THRESHOLD = 80;
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
+  const scrolled = useScrolledPast(SCROLL_THRESHOLD);
   const pathname = usePathname();
-
-  useEffect(() => {
-    let ticking = false;
-
-    const read = () => {
-      setScrolled(window.scrollY > SCROLL_THRESHOLD);
-      ticking = false;
-    };
-
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(read);
-    };
-
-    read();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   return (
     <header
+      style={{ paddingRight: "var(--tb-scrollbar-comp, 0px)" }}
       className={[
         "fixed inset-x-0 top-0 z-40 border-b transition-[background-color,backdrop-filter,border-color] duration-[240ms] ease-tb",
         scrolled

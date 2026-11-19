@@ -4,11 +4,8 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
 import { NAV_LINKS } from "./nav-links";
 import { useIsClient, useReducedMotion } from "@/components/motion/useReducedMotion";
-import { TB_EASE } from "@/components/motion/Reveal";
-import { startLenis, stopLenis } from "@/components/motion/lenisRegistry";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -16,14 +13,10 @@ const FOCUSABLE =
 /**
  * The panel slides in from the right at full height. Focus is trapped inside
  * it, Escape closes it, focus returns to the trigger, and the page behind it
- * cannot scroll.
+ * cannot scroll (with scrollbar-width compensation to avoid layout shift).
  *
- * Panel and scrim are portalled to <body>. They cannot live inside the header:
- * once it scrolls it gains `backdrop-filter`, which makes it a containing block
- * for `position: fixed` descendants and a new stacking context — the panel gets
- * clipped to the header's own box.
- *
- * Under reduced motion the panel simply appears — no slide, no stagger.
+ * A close button lives inside the panel itself so it is always reachable above
+ * the scrim/drawer stack. Widening past 768px automatically closes the menu.
  */
 export default function MobileNav({ className }: { className?: string }) {
   const [open, setOpen] = useState(false);
@@ -48,14 +41,19 @@ export default function MobileNav({ className }: { className?: string }) {
     if (!open) return;
 
     const trigger = triggerRef.current;
-    const { overflow } = document.body.style;
+    const { overflow, paddingRight } = document.body.style;
+    const comp = window.innerWidth - document.documentElement.clientWidth;
+
     document.body.style.overflow = "hidden";
-    stopLenis();
+    if (comp > 0) {
+      document.body.style.paddingRight = `${comp}px`;
+      document.documentElement.style.setProperty("--tb-scrollbar-comp", `${comp}px`);
+    }
 
     const items = () =>
       Array.from(panelRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []);
 
-    // The panel mounts in the same commit; focus it once it is in the DOM.
+    // Move initial focus inside the dialog once the panel is visible.
     const focusFrame = requestAnimationFrame(() => items()[0]?.focus());
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -83,79 +81,107 @@ export default function MobileNav({ className }: { className?: string }) {
       }
     };
 
+    const desktopMedia = window.matchMedia("(min-width: 768px)");
+    const onViewportChange = (event: MediaQueryListEvent) => {
+      if (event.matches) close();
+    };
+
     document.addEventListener("keydown", onKeyDown);
+    desktopMedia.addEventListener("change", onViewportChange);
 
     return () => {
       cancelAnimationFrame(focusFrame);
       document.removeEventListener("keydown", onKeyDown);
+      desktopMedia.removeEventListener("change", onViewportChange);
       document.body.style.overflow = overflow;
-      startLenis();
-      trigger?.focus();
+      document.body.style.paddingRight = paddingRight;
+      document.documentElement.style.removeProperty("--tb-scrollbar-comp");
+      if (!desktopMedia.matches) {
+        trigger?.focus();
+      }
     };
   }, [open, close]);
 
-  const panelTransition = reduced
-    ? { duration: 0 }
-    : { duration: 0.32, ease: TB_EASE };
-
   const overlay = (
     <>
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            aria-hidden="true"
-            className="fixed inset-0 z-[45] bg-tb-ink/30"
-            initial={reduced ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={reduced ? { opacity: 1 } : { opacity: 0 }}
-            transition={panelTransition}
-            onClick={close}
-          />
-        ) : null}
-      </AnimatePresence>
+      <div
+        aria-hidden="true"
+        onClick={close}
+        className={[
+          "fixed inset-0 z-[45] bg-tb-ink/30",
+          reduced ? "" : "transition-[opacity,visibility] duration-[320ms] ease-tb",
+          open ? "pointer-events-auto visible opacity-100" : "pointer-events-none invisible opacity-0",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      />
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            id={panelId}
-            ref={panelRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu"
-            className="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,85vw)] flex-col border-l border-tb-gold bg-tb-paper px-8 pt-24 pb-10"
-            initial={reduced ? false : { x: "100%" }}
-            animate={{ x: 0 }}
-            exit={reduced ? { x: 0 } : { x: "100%" }}
-            transition={panelTransition}
+      <div
+        id={panelId}
+        ref={panelRef}
+        role={open ? "dialog" : undefined}
+        aria-modal={open ? true : undefined}
+        aria-label={open ? "Site menu" : undefined}
+        aria-hidden={open ? undefined : true}
+        className={[
+          "fixed inset-y-0 right-0 z-50 flex w-[min(20rem,85vw)] flex-col border-l border-tb-gold bg-tb-paper px-8 pt-24 pb-10",
+          reduced ? "" : "transition-[transform,visibility] duration-[320ms] ease-tb",
+          open ? "pointer-events-auto visible translate-x-0" : "pointer-events-none invisible translate-x-full",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        <button
+          type="button"
+          onClick={close}
+          aria-label="Close menu"
+          className="absolute top-3 right-6 grid h-11 w-11 place-items-center text-tb-ink"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            aria-hidden="true"
+            focusable="false"
           >
-            <nav aria-label="Menu">
-              <ul className="flex flex-col gap-6">
-                {NAV_LINKS.map((link, i) => (
-                  <motion.li
-                    key={link.href}
-                    initial={reduced ? false : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={
-                      reduced
-                        ? { duration: 0 }
-                        : { duration: 0.24, ease: TB_EASE, delay: 0.12 + i * 0.04 }
-                    }
-                  >
-                    <Link
-                      href={link.href}
-                      onClick={close}
-                      aria-current={pathname === link.href ? "page" : undefined}
-                      className="font-display text-xl font-light tracking-[0.02em] text-tb-maroon"
-                    >
-                      {link.label}
-                    </Link>
-                  </motion.li>
-                ))}
-              </ul>
-            </nav>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+            <path d="M5 5L19 19" />
+            <path d="M19 5L5 19" />
+          </svg>
+        </button>
+
+        <nav aria-label="Mobile navigation">
+          <ul className="flex flex-col gap-6">
+            {NAV_LINKS.map((link, i) => (
+              <li
+                key={link.href}
+                style={
+                  reduced || !open
+                    ? undefined
+                    : { transitionDelay: `${120 + i * 40}ms` }
+                }
+                className={[
+                  reduced ? "" : "transition-[opacity,transform] duration-[240ms] ease-tb",
+                  open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+              >
+                <Link
+                  href={link.href}
+                  onClick={close}
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className="font-display text-xl font-light tracking-[0.02em] text-tb-maroon"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
     </>
   );
 

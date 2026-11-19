@@ -4,6 +4,12 @@ import PolicyGap from "@/components/layout/PolicyGap";
 export const metadata: Metadata = {
   title: "Terms — Terra Bloom",
   description: "Terms for ordering from Terra Bloom.",
+  alternates: { canonical: "/terms" },
+  openGraph: {
+    title: "Terms — Terra Bloom",
+    description: "Terms for ordering from Terra Bloom.",
+    url: "/terms",
+  },
 };
 
 /**

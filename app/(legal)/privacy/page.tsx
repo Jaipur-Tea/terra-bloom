@@ -5,6 +5,13 @@ export const metadata: Metadata = {
   title: "Privacy — Terra Bloom",
   description:
     "What this website collects: nothing. A static site with no forms, no accounts, no analytics and no cookies.",
+  alternates: { canonical: "/privacy" },
+  openGraph: {
+    title: "Privacy — Terra Bloom",
+    description:
+      "What this website collects: nothing. A static site with no forms, no accounts, no analytics and no cookies.",
+    url: "/privacy",
+  },
 };
 
 /**

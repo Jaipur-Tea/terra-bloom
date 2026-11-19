@@ -11,7 +11,9 @@ import BrewCard from "@/components/product/BrewCard";
 import OrderSection from "@/components/product/OrderSection";
 import SiblingTeas from "@/components/product/SiblingTeas";
 import PullQuote from "@/components/product/PullQuote";
+import StickyOrderBar from "@/components/product/StickyOrderBar";
 import { accentVar, getProduct, otherProducts, products } from "@/content/products";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 /** The specimen that stands for each product in its hero. */
 const HERO_SPECIMEN: Record<string, string> = {
@@ -54,6 +56,18 @@ export async function generateMetadata({
   return {
     title: `${product.name} — Terra Bloom`,
     description: product.tagline,
+    alternates: { canonical: `/tea/${product.slug}` },
+    openGraph: {
+      title: `${product.name} — Terra Bloom`,
+      description: product.tagline,
+      url: `/tea/${product.slug}`,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.name} — Terra Bloom`,
+      description: product.tagline,
+    },
   };
 }
 
@@ -68,9 +82,36 @@ export default async function TeaPage({
 
   const specimen = HERO_SPECIMEN[product.slug] ?? "chamomile";
   const cream = product.accent === "cream";
+  const validSizes = product.sizes.filter(
+    (s) => typeof s.price === "number" && Number.isFinite(s.price) && s.price > 0,
+  );
+  const productJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.tagline,
+    brand: { "@type": "Brand", name: SITE_NAME },
+    url: `${SITE_URL}/tea/${product.slug}`,
+    ...(validSizes.length > 0
+      ? {
+          offers: validSizes.map((s) => ({
+            "@type": "Offer",
+            name: s.label,
+            price: s.price,
+            priceCurrency: "INR",
+            availability: "https://schema.org/InStock",
+            url: `${SITE_URL}/tea/${product.slug}`,
+          })),
+        }
+      : {}),
+  }).replace(/</g, "\\u003c");
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: productJsonLd }}
+      />
       <AccentWash color={accentVar[product.accent]} />
 
       <TeaHero
@@ -115,6 +156,8 @@ export default async function TeaPage({
       <OrderSection product={product} />
 
       <SiblingTeas siblings={otherProducts(product.slug)} />
+
+      <StickyOrderBar product={product} />
     </>
   );
 }

@@ -14,10 +14,10 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-24">
+    <footer className="mt-8">
       <Filigree className="mx-auto h-6 w-full max-w-[26rem] text-tb-gold" />
 
-      <div className="mx-auto grid max-w-[76rem] gap-12 px-6 pt-12 pb-16 md:grid-cols-3 md:px-10">
+      <div className="mx-auto grid max-w-[76rem] gap-8 px-6 pt-8 pb-8 md:grid-cols-3 md:px-10">
         <div>
           <CupMark className="h-12 w-12 text-tb-ink" />
           <p className="mt-4 text-base text-tb-ink/80">
@@ -74,7 +74,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[76rem] px-6 pb-10 md:px-10">
+      <div className="mx-auto max-w-[76rem] px-6 pb-6 md:px-10">
         <p className="smallcaps text-xs text-tb-ink/70">
           © {year} Terra Bloom.
         </p>

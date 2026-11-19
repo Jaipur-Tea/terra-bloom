@@ -1,32 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useScrolledPast } from "@/components/motion/hooks";
 import { useReducedMotion } from "@/components/motion/useReducedMotion";
 
 /** A gold hairline that fills and empties on a 2.4s loop. Hidden once the
  *  visitor has scrolled past 100px, and never rendered under reduced motion. */
 export default function ScrollCue() {
   const reduced = useReducedMotion();
-  const [past, setPast] = useState(false);
-
-  useEffect(() => {
-    if (reduced) return;
-
-    let ticking = false;
-    const read = () => {
-      setPast(window.scrollY > 100);
-      ticking = false;
-    };
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(read);
-    };
-
-    read();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [reduced]);
+  const past = useScrolledPast(100, reduced);
 
   if (reduced || past) return null;
 

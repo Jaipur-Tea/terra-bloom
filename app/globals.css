@@ -18,8 +18,10 @@
   --color-tb-ink: #1c1c1a;
   --color-tb-maroon: #6b1f35;
   --color-tb-gold: #c4a052;
+  --color-tb-gold-ink: #8c6a25;
   --color-tb-lavender: #c7c0f0;
   --color-tb-cream: #f5efe3;
+  --color-tb-cream-deep: #efe4cc;
   --color-tb-rose: #e8c4c8;
 
   /* -- type scale -------------------------------------------------------- */
@@ -44,11 +46,11 @@
   --text-lg--line-height: 1.6;
   --text-xl: 1.75rem;
   --text-xl--line-height: 1.3;
-  --text-2xl: 2.5rem;
+  --text-2xl: clamp(1.75rem, 2.8vw, 2.5rem);
   --text-2xl--line-height: 1.15;
-  --text-3xl: 3.75rem;
+  --text-3xl: clamp(2.125rem, 4vw, 3.75rem);
   --text-3xl--line-height: 1.05;
-  --text-4xl: 5.5rem;
+  --text-4xl: clamp(3rem, 6vw, 5.5rem);
   --text-4xl--line-height: 1;
 
   /* -- fonts ------------------------------------------------------------- */
@@ -66,6 +68,12 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -110,21 +118,20 @@
 }
 
 @layer components {
-  /* Vertical rhythm. 12rem block on desktop, 7rem at tablet, 5rem on phones.
-     CLAUDE.md and the Stage 3 brief. */
+  /* Compressed vertical rhythm: 5rem desktop, 4.25rem tablet, 3.5rem phones. */
   .tb-section {
-    padding-block: 5rem;
+    padding-block: 3.5rem;
   }
 
   @media (min-width: 768px) {
     .tb-section {
-      padding-block: 7rem;
+      padding-block: 4.25rem;
     }
   }
 
   @media (min-width: 1024px) {
     .tb-section {
-      padding-block: 12rem;
+      padding-block: 5rem;
     }
   }
 
@@ -288,6 +295,88 @@
   .tb-link[aria-current="page"]::after {
     transform: scaleX(1);
   }
+
+  /* Subtle cotton-paper grain overlay rendered via inline SVG (no network/data URI). */
+  .tb-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.03;
+    mix-blend-mode: multiply;
+  }
+
+  /* Clamp GSAP ScrollTrigger pin spacers so integer rounding never introduces a
+     sub-pixel horizontal scrollbar. */
+  .pin-spacer {
+    max-width: 100% !important;
+  }
+
+  @keyframes tb-heading-in {
+    from {
+      opacity: 0.35;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes tb-price-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes tb-reveal-view {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tb-heading-in {
+      animation: tb-heading-in 480ms var(--ease-tb) var(--tb-heading-delay, 0ms) both;
+    }
+
+    .tb-price-in {
+      animation: tb-price-in 180ms linear both;
+    }
+
+    @supports (animation-timeline: view()) {
+      [data-tb-reveal] {
+        animation: tb-reveal-view 1ms var(--ease-tb) both;
+        animation-timeline: view();
+        animation-range: entry var(--tb-entry-start, 0%) entry var(--tb-entry-end, 45%);
+      }
+    }
+
+    @supports not (animation-timeline: view()) {
+      [data-tb-reveal][data-tb-reveal-state="pending"] {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      [data-tb-reveal][data-tb-reveal-state="visible"] {
+        opacity: 1;
+        transform: translateY(0);
+        transition:
+          opacity 240ms var(--ease-tb) var(--tb-reveal-delay, 0ms),
+          transform 240ms var(--ease-tb) var(--tb-reveal-delay, 0ms);
+      }
+    }
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -303,6 +392,14 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+
+  [data-tb-reveal],
+  .tb-heading-in,
+  .tb-price-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   /* The scroll cue and the CTA lift do not run at all. */

@@ -1,15 +1,21 @@
 "use client";
 
-import { Children, isValidElement } from "react";
-import { motion, type Variants } from "motion/react";
+import { Children, isValidElement, useEffect, useRef, type CSSProperties } from "react";
 import { useReducedMotion } from "./useReducedMotion";
 
-/** The house transition. CLAUDE.md §6: everything that is not one of the four
- *  signature moments is this and nothing else. */
 export const TB_EASE = [0.22, 1, 0.36, 1] as const;
-export const TB_DURATION = 0.24;
 
-type Tag = "div" | "section" | "ul" | "ol" | "li" | "p" | "span" | "header" | "footer" | "figure";
+type Tag =
+  | "div"
+  | "section"
+  | "ul"
+  | "ol"
+  | "li"
+  | "p"
+  | "span"
+  | "header"
+  | "footer"
+  | "figure";
 
 type RevealProps = {
   children: React.ReactNode;
@@ -25,36 +31,26 @@ type RevealProps = {
   className?: string;
 };
 
-const container = (delay: number, stagger: number): Variants => ({
-  hidden: {},
-  visible: {
-    transition: {
-      delayChildren: delay / 1000,
-      staggerChildren: stagger / 1000,
-    },
-  },
-});
+function revealStyle(delayMs: number): CSSProperties {
+  const step = Math.min(delayMs / 80, 6);
+  const entryStart = Math.round(step * 2.5);
+  const entryEnd = Math.min(75, Math.round(40 + step * 5));
 
-const item: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: TB_DURATION, ease: TB_EASE },
-  },
-};
+  return {
+    "--tb-reveal-delay": `${delayMs}ms`,
+    "--tb-entry-start": `${entryStart}%`,
+    "--tb-entry-end": `${entryEnd}%`,
+  } as CSSProperties;
+}
 
 /**
- * Fade from opacity 0 / translateY 20px to visible as the element enters the
- * viewport. Only `transform` and `opacity` are animated.
+ * Progressive scroll reveal.
  *
- * Under reduced motion the children render immediately at full opacity with no
- * transform and no observer — not a zero-duration animation, but no animation
- * at all.
- *
- * The server renders the hidden state inline. `data-tb-reveal` marks every
- * element that starts hidden, so the root layout's <noscript> styles can show
- * them when JavaScript never runs.
+ * Server HTML renders at full opacity (no inline `opacity: 0`), so content
+ * remains readable even if JS fails on a slow mobile connection. Browsers
+ * supporting CSS Scroll-Driven Animations (`animation-timeline: view()`) run
+ * completely off the main thread; others fall back to an IntersectionObserver
+ * class toggle.
  */
 export default function Reveal({
   children,
@@ -66,68 +62,97 @@ export default function Reveal({
   className,
 }: RevealProps) {
   const reduced = useReducedMotion();
+  const ref = useRef<HTMLElement | null>(null);
 
-  // `as` is constrained to the tags above; the motion proxy is indexed
-  // dynamically, which its types cannot express without a cast.
-  const Wrapper = motion[as] as React.ElementType;
-  const Item = motion[itemAs] as React.ElementType;
+  useEffect(() => {
+    if (reduced) return;
+    if (
+      typeof CSS !== "undefined" &&
+      typeof CSS.supports === "function" &&
+      CSS.supports("animation-timeline", "view()")
+    ) {
+      return;
+    }
+
+    const root = ref.current;
+    if (!root) return;
+
+    const targets: HTMLElement[] =
+      stagger === undefined
+        ? [root]
+        : Array.from(root.querySelectorAll<HTMLElement>(":scope > [data-tb-reveal]"));
+
+    const pending: HTMLElement[] = [];
+    for (const el of targets) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top >= window.innerHeight * 0.95) {
+        el.dataset.tbRevealState = "pending";
+        pending.push(el);
+      } else {
+        el.dataset.tbRevealState = "visible";
+      }
+    }
+
+    if (pending.length === 0 || typeof IntersectionObserver === "undefined") {
+      for (const el of targets) el.dataset.tbRevealState = "visible";
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const target = entry.target as HTMLElement;
+          target.dataset.tbRevealState = "visible";
+          if (once) observer.unobserve(target);
+        }
+      },
+      { threshold: 0.1 },
+    );
+
+    for (const el of pending) observer.observe(el);
+    return () => observer.disconnect();
+  }, [reduced, stagger, once]);
+
+  const Container = as as React.ElementType;
+  const Item = itemAs as React.ElementType;
 
   if (reduced) {
-    const Plain = as as React.ElementType;
-    const PlainItem = itemAs as React.ElementType;
-    // The item wrappers are kept even with no animation, so the markup is
-    // identical in both branches — otherwise a staggered <ul> would render
-    // <div> children, which is invalid and loses the list semantics.
     return (
-      <Plain className={className}>
+      <Container className={className}>
         {stagger === undefined
           ? children
           : Children.map(children, (child, i) =>
-              isValidElement(child) ? (
-                <PlainItem key={i}>{child}</PlainItem>
-              ) : (
-                child
-              ),
+              isValidElement(child) ? <Item key={i}>{child}</Item> : child,
             )}
-      </Plain>
+      </Container>
     );
   }
 
-  const viewport = { once, amount: 0.15 } as const;
-
   if (stagger === undefined) {
     return (
-      <Wrapper
+      <Container
+        ref={ref}
         data-tb-reveal=""
         className={className}
-        initial="hidden"
-        whileInView="visible"
-        viewport={viewport}
-        variants={item}
-        transition={{ duration: TB_DURATION, ease: TB_EASE, delay: delay / 1000 }}
+        style={revealStyle(delay)}
       >
         {children}
-      </Wrapper>
+      </Container>
     );
   }
 
   return (
-    <Wrapper
-      className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={viewport}
-      variants={container(delay, stagger)}
-    >
+    <Container ref={ref} className={className}>
       {Children.map(children, (child, i) =>
         isValidElement(child) ? (
-          <Item key={i} data-tb-reveal="" variants={item}>
+          <Item key={i} data-tb-reveal="" style={revealStyle(delay + i * stagger)}>
             {child}
           </Item>
         ) : (
           child
         ),
       )}
-    </Wrapper>
+    </Container>
   );
 }

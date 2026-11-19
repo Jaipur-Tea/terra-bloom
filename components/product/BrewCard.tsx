@@ -1,5 +1,13 @@
 import Reveal from "@/components/motion/Reveal";
-import { brewing as brewingOf, isPending, type Product } from "@/content/products";
+import SteepTimer from "./SteepTimer";
+import {
+  brewing as brewingOf,
+  formatBrewSteep,
+  formatBrewWater,
+  isPending,
+  PRODUCT_LIQUOR_SWATCH,
+  type Product,
+} from "@/content/products";
 
 /** A small corner flourish, mirrored into each top corner of the card. */
 function CornerFiligree({ className }: { className: string }) {
@@ -27,26 +35,19 @@ export default function BrewCard({ product }: { product: Product }) {
   if (!brew) return null;
 
   const rows = [
-    {
-      label: "Water",
-      value: isPending(brew.waterTempLabel)
-        ? null
-        : `${brew.waterTempLabel} · ${brew.waterTempC}°C`,
-    },
-    { label: "Quantity", value: brew.quantity },
-    {
-      label: "Steep",
-      value: brew.steepMinutes ? `${brew.steepMinutes} minutes` : null,
-    },
-    { label: "Again", value: brew.resteep },
-  ].filter((r): r is { label: string; value: string } =>
-    Boolean(r.value) && !isPending(r.value),
-  );
+    { label: "Water", value: formatBrewWater(brew) },
+    { label: "Quantity", value: isPending(brew.quantity) ? null : brew.quantity },
+    { label: "Steep", value: formatBrewSteep(brew) },
+    { label: "Again", value: isPending(brew.resteep) ? null : brew.resteep },
+  ].filter((r): r is { label: string; value: string } => Boolean(r.value));
 
   if (rows.length === 0) return null;
 
+  const defaultSeconds =
+    PRODUCT_LIQUOR_SWATCH[product.slug]?.defaultSteepSeconds ?? 300;
+
   return (
-    <section className="tb-section bg-tb-paper">
+    <section className="bg-tb-paper py-8 lg:py-10">
       <div className="mx-auto max-w-[76rem] px-6 md:px-10">
         <Reveal>
           <div>
@@ -54,45 +55,57 @@ export default function BrewCard({ product }: { product: Product }) {
               How we brew it
             </h2>
 
-            <div className="relative mx-auto mt-12 max-w-[44rem] rounded-[2px] border border-tb-gold bg-tb-paper px-8 py-10 shadow-[inset_0_1px_10px_rgba(28,28,26,0.05)] md:px-12">
+            <div className="relative mx-auto mt-6 max-w-[56rem] rounded-[2px] border border-tb-gold bg-tb-paper px-5 py-6 shadow-[inset_0_1px_10px_rgba(28,28,26,0.05)] md:px-8 md:py-7">
               <CornerFiligree className="absolute top-3 left-3 h-8 w-8 text-tb-gold" />
               <CornerFiligree className="absolute top-3 right-3 h-8 w-8 -scale-x-100 text-tb-gold" />
 
-              <dl>
-                {rows.map((row, i) => (
-                  <div
-                    key={row.label}
-                    className={[
-                      "flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8",
-                      i > 0 ? "border-t border-tb-gold/40" : "pt-2",
-                    ].join(" ")}
-                  >
-                    <dt className="smallcaps text-micro tracking-[0.16em] text-tb-ink/70">
-                      {row.label}
-                    </dt>
-                    <dd className="font-display text-lg font-medium text-tb-ink sm:text-right">
-                      {row.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-10">
+                <div>
+                  <dl>
+                    {rows.map((row, i) => (
+                      <div
+                        key={row.label}
+                        className={[
+                          "flex flex-col gap-1 py-2.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8",
+                          i > 0 ? "border-t border-tb-gold/40" : "pt-1",
+                        ].join(" ")}
+                      >
+                        <dt className="smallcaps text-micro tracking-[0.16em] text-tb-ink/70">
+                          {row.label}
+                        </dt>
+                        <dd className="font-body text-lg font-medium text-tb-ink tabular-nums sm:text-right">
+                          {row.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
 
-              {brew.covered ? (
-                <p className="mt-2 border-t border-tb-gold/40 pt-5 text-note text-tb-ink/70 italic">
-                  Keep the cup covered while it steeps. The aromatic oils that
-                  carry most of the scent evaporate with the steam; an uncovered
-                  steep gives a flatter, thinner cup.
-                </p>
-              ) : null}
+                  {brew.covered ? (
+                    <p className="mt-2 border-t border-tb-gold/40 pt-4 text-note text-tb-ink/70 italic">
+                      Keep the cup covered while it steeps. The aromatic oils
+                      that carry most of the scent evaporate with the steam; an
+                      uncovered steep gives a flatter, thinner cup.
+                    </p>
+                  ) : null}
 
-              {brew.note ? (
-                <p className="mt-4 text-note text-tb-ink/70 italic">
-                  {brew.note}
-                </p>
-              ) : null}
+                  {brew.note ? (
+                    <p className="mt-3 text-note text-tb-ink/70 italic">
+                      {brew.note}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="border-t border-tb-gold/40 pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+                  <SteepTimer
+                    defaultSeconds={defaultSeconds}
+                    teaName={product.shortName}
+                    covered={brew.covered}
+                  />
+                </div>
+              </div>
             </div>
 
-            <p className="mt-6 text-center text-fine text-tb-ink/70">
+            <p className="mt-5 text-center text-fine text-tb-ink/70">
               Guidance, not gospel. Adjust to your cup.
             </p>
           </div>

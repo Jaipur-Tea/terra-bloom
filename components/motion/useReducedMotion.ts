@@ -7,10 +7,8 @@ const QUERY = "(prefers-reduced-motion: reduce)";
 /**
  * The single source of truth for reduced motion.
  *
- * Every motion primitive, plus Lenis and every GSAP path, gates on this hook so
- * there is one place to audit. `motion`'s own reduced-motion handling only
- * covers `motion` components — it does nothing for Lenis or ScrollTrigger — so
- * it is deliberately not relied on. CLAUDE.md §6.
+ * Every motion primitive and every GSAP path gates on this hook so there is
+ * one place to audit. `CLAUDE.md` §6.
  *
  * Implemented with useSyncExternalStore so the server snapshot is explicit and
  * hydration cannot mismatch: the server and the client's first render both

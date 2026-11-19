@@ -19,9 +19,21 @@ import Reveal from "@/components/motion/Reveal";
  * ─────────────────────────────────────────────────────────────────────────
  */
 const PILLARS = [
-  { glyph: "bloom", label: "Antioxidants-rich" },
-  { glyph: "drop", label: "Caffeine-free" },
-  { glyph: "pouch", label: "Microplastics-free" },
+  {
+    glyph: "bloom",
+    label: "Antioxidants-rich",
+    provenance: "Whole flower heads",
+  },
+  {
+    glyph: "drop",
+    label: "Caffeine-free",
+    provenance: "Small-batch Jaipur",
+  },
+  {
+    glyph: "pouch",
+    label: "Microplastics-free",
+    provenance: "Zero plastic bags",
+  },
 ] as const;
 
 /** Milliseconds between each glyph starting to draw. */
@@ -29,35 +41,44 @@ const GLYPH_STAGGER = 120;
 
 export default function Pillars() {
   return (
-    <section className="tb-section bg-tb-paper" aria-label="What is in the packet">
-      {/* Narrower than the page container: across the full 76rem three marks
-          read as three lonely items rather than one group. */}
-      <div className="mx-auto max-w-[56rem] px-6 md:px-10">
-        <Reveal
-          as="ul"
-          itemAs="li"
-          stagger={GLYPH_STAGGER}
-          className="grid grid-cols-1 gap-12 md:grid-cols-3"
-        >
-          {PILLARS.map((pillar, i) => (
-            <div key={pillar.label} className="flex flex-col items-center text-center">
-              <span className="grid h-14 w-14 place-items-center rounded-full border border-tb-gold">
-                <Specimen
-                  kind="glyph"
-                  name={pillar.glyph}
-                  className="h-6 w-6 text-tb-ink"
-                  draw
-                  startOnView
-                  duration={900}
-                  delay={i * GLYPH_STAGGER}
-                />
-              </span>
-              <p className="smallcaps mt-5 text-micro tracking-[0.16em] text-tb-ink/70">
-                {pillar.label}
-              </p>
-            </div>
-          ))}
-        </Reveal>
+    <section
+      className="border-y border-tb-gold/60 bg-tb-paper py-1.5"
+      aria-label="What is in the packet"
+    >
+      <div className="border-y border-tb-gold/30 py-5 lg:py-8">
+        <div className="mx-auto max-w-[76rem] px-6 md:px-10">
+          <Reveal
+            as="ul"
+            itemAs="li"
+            stagger={GLYPH_STAGGER}
+            className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-0 md:divide-x md:divide-tb-gold/40"
+          >
+            {PILLARS.map((pillar, i) => (
+              <div
+                key={pillar.label}
+                className="flex items-center justify-start gap-4 px-4 text-left md:justify-center"
+              >
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-tb-gold">
+                  <Specimen
+                    kind="glyph"
+                    name={pillar.glyph}
+                    className="h-5 w-5 text-tb-ink"
+                    draw
+                    startOnView
+                    duration={900}
+                    delay={i * GLYPH_STAGGER}
+                  />
+                </span>
+                <div>
+                  <p className="smallcaps text-micro tracking-[0.16em] text-tb-ink">
+                    {pillar.label}
+                  </p>
+                  <p className="text-fine text-tb-ink/70">{pillar.provenance}</p>
+                </div>
+              </div>
+            ))}
+          </Reveal>
+        </div>
       </div>
     </section>
   );

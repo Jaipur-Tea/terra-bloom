@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import DrawSVG from "@/components/motion/DrawSVG";
+import { escapeXml } from "@/lib/xml";
 
 /**
  * Every illustration on the site goes through this one interface.
@@ -47,7 +48,13 @@ const cache = new Map<string, Art>();
  *  module survives HMR but the file on disk has changed underneath it. */
 const shouldCache = process.env.NODE_ENV === "production";
 
+const SAFE_NAME = /^[a-z0-9-]+$/;
+
 function readArt(kind: SpecimenKind, name: string): Art {
+  if (!SAFE_NAME.test(name)) {
+    throw new Error(`Specimen: invalid asset name "${name}".`);
+  }
+
   const key = `${kind}/${name}`;
   const cached = shouldCache ? cache.get(key) : undefined;
   if (cached) return cached;
@@ -70,7 +77,10 @@ function readArt(kind: SpecimenKind, name: string): Art {
   const art: Art = {
     viewBox:
       /viewBox="([^"]+)"/i.exec(open[0])?.[1] ?? FALLBACK_VIEWBOX[kind],
-    inner: raw.slice(open.index + open[0].length, close),
+    inner: raw
+      .slice(open.index + open[0].length, close)
+      .replace(/<!--[\s\S]*?-->/g, "")
+      .trim(),
   };
 
   if (shouldCache) cache.set(key, art);
@@ -134,7 +144,7 @@ export default function Specimen({
       aria-hidden={title ? undefined : true}
       focusable="false"
       dangerouslySetInnerHTML={{
-        __html: title ? `<title>${title}</title>${inner}` : inner,
+        __html: title ? `<title>${escapeXml(title)}</title>${inner}` : inner,
       }}
     />
   );

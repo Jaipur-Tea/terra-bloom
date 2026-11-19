@@ -5,6 +5,12 @@ import Reveal from "@/components/motion/Reveal";
 export const metadata: Metadata = {
   title: "Story — Terra Bloom",
   description: "A small tea boutique in Jaipur. Three teas, whole flowers.",
+  alternates: { canonical: "/story" },
+  openGraph: {
+    title: "Story — Terra Bloom",
+    description: "A small tea boutique in Jaipur. Three teas, whole flowers.",
+    url: "/story",
+  },
 };
 
 /**

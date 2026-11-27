@@ -24,17 +24,15 @@ export const PLATE_WIDTH = 700;
 export const PLATE_HEIGHT = 440;
 
 export const CALLOUTS: Record<string, Callout[]> = {
-  // Realigned to the traced drawings in Stage 3B. The old coordinates pointed
-  // at features the placeholder had and these do not.
   "butterfly-pea": [
-    { label: "Standard petal", from: [280, 118], to: [96, 96], side: "left" },
-    { label: "Keel", from: [366, 228], to: [608, 220], side: "right" },
-    { label: "Stem", from: [336, 330], to: [100, 352], side: "left" },
+    { label: "Standard petal", from: [282, 124], to: [96, 102], side: "left" },
+    { label: "Keel", from: [362, 224], to: [608, 220], side: "right" },
+    { label: "Stem", from: [333, 330], to: [100, 344], side: "left" },
   ],
   chamomile: [
-    { label: "Ray floret", from: [304, 89], to: [96, 70], side: "left" },
-    { label: "Domed disc", from: [368, 128], to: [608, 112], side: "right" },
-    { label: "Feathery leaf", from: [390, 290], to: [608, 306], side: "right" },
-    { label: "Stem", from: [336, 320], to: [100, 342], side: "left" },
+    { label: "Ray floret", from: [306, 98], to: [96, 78], side: "left" },
+    { label: "Domed disc", from: [357, 129], to: [608, 94], side: "right" },
+    { label: "Feathery leaf", from: [394, 285], to: [608, 298], side: "right" },
+    { label: "Stem", from: [341, 255], to: [100, 264], side: "left" },
   ],
 };

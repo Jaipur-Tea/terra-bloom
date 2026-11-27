@@ -1,11 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <!-- PLACEHOLDER. Half-round wedge, cut face toward the viewer. -->
-  <path d="M26 142C26 96 59 62 100 62C141 62 174 96 174 142Z"/>
-  <path d="M38 142C38 104 65 76 100 76C135 76 162 104 162 142Z"/>
-  <path d="M100 142L100 78"/>
-  <path d="M100 142L58 96"/>
-  <path d="M100 142L142 96"/>
-  <path d="M100 142L74 82"/>
-  <path d="M100 142L126 82"/>
-  <path d="M26 142L174 142"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g data-tb="rind" stroke-width="4">
+    <path d="M36 132C64 114 128 90 168 78"/>
+    <path d="M36 132C52 162 94 174 134 156C162 142 172 110 168 78"/>
+  </g>
+  <g data-tb="pith" stroke-width="2.4">
+    <path d="M47 128C62 152 96 160 129 144C151 133 160 108 158 85"/>
+    <path d="M94 112C82 117 62 125 53 130C61 139 74 143 87 132C93 127 97 119 94 112Z"/>
+    <path d="M100 116C92 126 83 138 76 146C88 151 101 149 104 135C105 127 104 119 100 116Z"/>
+    <path d="M107 115C109 127 110 139 111 147C123 145 133 137 128 124C125 117 115 114 107 115Z"/>
+    <path d="M112 110C122 117 133 125 140 131C148 122 152 109 140 103C132 100 120 104 112 110Z"/>
+    <path d="M115 102C127 99 142 93 151 90C152 98 147 102 135 102C127 102 119 103 115 102Z"/>
+    <path d="M66 172C62 179 59 184 62 188C65 192 71 190 71 185C71 181 68 176 66 172Z"/>
+  </g>
+  <g data-tb="detail" stroke-width="1.35" stroke-opacity="0.62">
+    <path d="M84 122C74 128 66 132 61 135"/>
+    <path d="M96 124C91 132 87 139 83 144"/>
+    <path d="M113 122C116 130 119 137 122 142"/>
+    <path d="M122 111C130 114 137 118 142 122"/>
+    <path d="M95 118C92 121 90 124 92 126C95 127 97 123 95 118Z"/>
+    <path d="M113 114C116 116 119 118 118 121C115 122 112 118 113 114Z"/>
+  </g>
+  <g data-tb="zest" stroke-width="2" stroke-opacity="0.62">
+    <path d="M48 144l0.2 0.2"/>
+    <path d="M62 154l0.2 0.2"/>
+    <path d="M79 160l0.2 0.2"/>
+    <path d="M98 161l0.2 0.2"/>
+    <path d="M116 157l0.2 0.2"/>
+    <path d="M134 150l0.2 0.2"/>
+    <path d="M148 139l0.2 0.2"/>
+    <path d="M159 124l0.2 0.2"/>
+    <path d="M164 106l0.2 0.2"/>
+  </g>
 </svg>

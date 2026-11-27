@@ -1,5 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Pillar glyph. A crimped pouch: what the flowers arrive loose inside. -->
-  <path d="M68 40L132 40L146 72L146 162C146 169 140 175 133 175L67 175C60 175 54 169 54 162L54 72Z"/>
-  <path d="M54 96L146 96"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g data-tb="primary" stroke-width="1.35">
+    <path d="M14.5 8H33.5L36 14.5L37 37.5C37 39.5 35.4 41 33.4 41H14.6C12.6 41 11 39.5 11 37.5L12 14.5Z"/>
+    <path d="M12 14.5H36"/>
+    <path d="M24 33V22"/>
+    <path d="M24 28.5C21 26.5 18.5 27 17.5 29C19.8 30.8 22.4 30.5 24 28.5Z"/>
+    <path d="M24 25.5C27 23.5 29.5 24 30.5 26C28.2 27.8 25.6 27.5 24 25.5Z"/>
+  </g>
+  <g data-tb="detail" stroke-width="0.85" stroke-opacity="0.72">
+    <path d="M15 36.5L13 40"/>
+    <path d="M33 36.5L35 40"/>
+    <path d="M16 11.2H32"/>
+  </g>
 </svg>

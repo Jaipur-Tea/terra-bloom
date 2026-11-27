@@ -42,7 +42,7 @@ export default function WholeFlowersCompare({
 
         {/* Left/clipped layer: whole chamomile head */}
         <div
-          className="absolute inset-0 flex items-center justify-center bg-tb-cream-deep/55 p-8"
+          className="absolute inset-0 flex items-center justify-center bg-[color-mix(in_srgb,var(--color-tb-cream-deep)_55%,var(--color-tb-paper))] p-8"
           style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
         >
           <div className="h-40 w-40 text-tb-ink sm:h-52 sm:w-52">

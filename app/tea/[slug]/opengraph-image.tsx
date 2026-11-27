@@ -7,6 +7,7 @@ import {
 } from "@/components/brand/paths";
 import { fromPrice, getProduct, products, type Accent } from "@/content/products";
 
+export const dynamic = "force-static";
 export const alt = "Terra Bloom herbal infusion";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

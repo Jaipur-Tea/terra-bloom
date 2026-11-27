@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Pillar glyph. Water and nothing in it. -->
-  <path d="M100 26C100 26 154 88 154 122C154 152 130 174 100 174C70 174 46 152 46 122C46 88 100 26 100 26Z"/>
-  <path d="M72 128C72 146 83 157 96 159"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g data-tb="primary" stroke-width="1.35">
+    <path d="M24 6.5C24 6.5 36.5 21.5 36.5 29.5C36.5 36.8 30.9 42 24 42C17.1 42 11.5 36.8 11.5 29.5C11.5 21.5 24 6.5 24 6.5Z"/>
+    <path d="M19.5 32.5C19 26 23 20.5 28.5 19.5C29 25.5 25 31.5 19.5 32.5Z"/>
+  </g>
+  <g data-tb="detail" stroke-width="0.85" stroke-opacity="0.72">
+    <path d="M19.5 32.5C22.4 28.8 25 25.2 26.8 21.8"/>
+    <path d="M15.8 28.5C15.5 32.8 17.5 36.2 20.8 37.8"/>
+  </g>
 </svg>

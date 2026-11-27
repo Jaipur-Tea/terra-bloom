@@ -1,18 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-  <!-- A blend, not a species: one bloom, one leaf, one sprig, grouped.
-       Drawn for silhouette at 64px, where this mark is actually used. Earlier
-       attempts failed there — first as a magnifying glass, then as a spiral
-       beside a stick figure — so this keeps a single inner arc on the bloom and
-       two buds on the sprig, both sized to survive the reduction. 7 paths. -->
-  <g data-tb="bloom">
-    <path d="M68 44C90 44 108 62 108 84C108 106 90 124 68 124C46 124 28 106 28 84C28 62 46 44 68 44Z"/>
-    <path d="M68 64C79 64 88 73 88 84C88 95 79 104 68 104C60 104 54 99 52 92"/>
-    <path d="M68 124L68 172"/>
-    <path d="M68 142C86 130 108 132 120 144C106 158 84 156 68 150Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g data-tb="primary" stroke-width="1.35">
+    <path d="M26 9C16 10 9.5 17 9.5 26C9.5 34.5 16 40.5 25.5 40.5C29 40.5 32 39.2 34 37.5C26.5 38 20 33.5 19 26C18.2 19 21.5 12.5 26 9Z"/>
+    <path d="M27 26.5V35.5"/>
+    <path d="M27 32C30.5 29.5 35 30 37.5 32.5C34.5 34.8 30 34.5 27 32Z"/>
+    <path d="M22.5 21C22 17 24.5 14.5 27.5 14.5C30.5 14.5 32.5 17 32 21C31.5 24.5 29.5 26.5 27 26.5C24.5 26.5 23 24.5 22.5 21Z"/>
+    <path d="M25 18.2C25.5 16.5 28 16.5 28.5 18.5C28.8 20 27 21 26 19.5"/>
   </g>
-  <g data-tb="sprig">
-    <path d="M118 116C126 92 138 68 152 46"/>
-    <path d="M130 90C116 84 108 92 112 104C124 108 132 100 130 90Z"/>
-    <path d="M148 56C136 46 126 54 130 66C142 72 152 64 148 56Z"/>
+  <g data-tb="detail" stroke-width="0.85" stroke-opacity="0.72">
+    <path d="M28.5 32.2C31.2 32 33.6 32.1 35.5 32.3"/>
+    <path d="M24.5 26.2L23 28.2"/>
+    <path d="M29.5 26.2L31 28.2"/>
+    <path d="M35.5 13C35.5 10.5 37 9 37 11.5C39.2 11.5 39.5 13.5 37 14C37.2 16 35.2 16 35 14C33 13.8 33 12 35.5 13Z"/>
+    <path d="M33.5 8l0.2 0.2"/>
+    <path d="M37 23l0.2 0.2"/>
   </g>
 </svg>

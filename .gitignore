@@ -1,9 +1,11 @@
 node_modules
 .next
+dist
 out
 build
 .DS_Store
 *.pem
+*.log
 npm-debug.log*
 .env*
 !.env.example

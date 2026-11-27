@@ -1,8 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-  <!-- PLACEHOLDER. Horizontal ornament used between sections. -->
-  <path d="M8 20L96 20"/>
-  <path d="M144 20L232 20"/>
-  <path d="M120 8C124 14 130 18 138 20C130 22 124 26 120 32C116 26 110 22 102 20C110 18 116 14 120 8Z"/>
-  <path d="M104 14C96 8 86 10 84 16C90 22 100 20 104 16"/>
-  <path d="M136 14C144 8 154 10 156 16C150 22 140 20 136 16"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g data-tb="stems" stroke-width="1.9">
+    <path d="M12 20H102"/>
+    <path d="M138 20H228"/>
+  </g>
+  <g data-tb="leaves" stroke-width="1.2">
+    <path d="M102 20C96 12 86 11 81 17C88 22 96 22 102 20Z"/>
+    <path d="M102 20C95 27 86 28 82 23C88 18 96 18 102 20Z"/>
+    <path d="M74 20C68 15 61 14 57 18C63 22 69 21 74 20Z"/>
+    <path d="M138 20C144 12 154 11 159 17C152 22 144 22 138 20Z"/>
+    <path d="M138 20C145 27 154 28 158 23C152 18 144 18 138 20Z"/>
+    <path d="M166 20C172 15 179 14 183 18C177 22 171 21 166 20Z"/>
+  </g>
+  <g data-tb="blossom" stroke-width="1.6">
+    <path d="M120 17C117 11 118 6 120 5C122 6 123 11 120 17"/>
+    <path d="M123 19C129 14 134 15 135 18C133 21 128 21 123 19"/>
+    <path d="M122 22C127 27 126 33 123 34C120 33 120 27 122 22"/>
+    <path d="M118 22C113 27 114 33 117 34C120 33 120 27 118 22"/>
+    <path d="M117 19C111 14 106 15 105 18C107 21 112 21 117 19"/>
+    <path d="M117.5 20A2.5 2.5 0 1 0 122.5 20A2.5 2.5 0 1 0 117.5 20Z" stroke-width="1.2"/>
+  </g>
+  <g data-tb="detail" stroke-width="0.75" stroke-opacity="0.62">
+    <path d="M98 18C92 16 87 16 84 17"/>
+    <path d="M98 22C92 24 88 24 85 23"/>
+    <path d="M142 18C148 16 153 16 156 17"/>
+    <path d="M142 22C148 24 152 24 155 23"/>
+    <path d="M7 20l0.2 0.2" stroke-width="1.5"/>
+    <path d="M233 20l0.2 0.2" stroke-width="1.5"/>
+  </g>
 </svg>

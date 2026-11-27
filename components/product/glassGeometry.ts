@@ -5,25 +5,22 @@
  * This duplicates geometry that lives in the SVG file, which is the one place
  * in the project where art and code are coupled. It is unavoidable: the liquid
  * has to be clipped to the inside of the glass, and a clip path cannot be
- * derived from stroked outlines. The file carries a comment pointing back here.
+ * derived from stroked outlines. The SVG file mirrors these exact curves.
  *
- * Derived from the current glass as follows. The walls run from (119, 98) and
- * (280, 98) at the rim down to (141, 312) and (258, 312) at the base. At the
- * liquid surface (y = 108) that puts them at x = 120.0 and x = 279.0; at the
- * base band (y = 302) at x = 140.0 and x = 260.0. Each is then inset by 2, which
- * puts the fill edge inside the 7-unit stroke band (116.5-123.5 at the rim) so
- * the stroke covers it. Inset 3 left a visible hairline of paper between fill
- * and outline.
- *
- * The bottom edge is the TOP of the base band, not the outer base at y = 323.
- * The band is the thickness of the glass bottom, and liquid does not fill it.
+ * Derived from the tapered glass walls (dx/dy = +-0.10): left wall runs from
+ * (116, 92) to (138, 312); right wall runs from (284, 92) to (262, 312). At
+ * the liquid meniscus (y = 122) the walls sit at x = 119.0 and x = 281.0, and
+ * at the interior glass floor (y = 298) they sit at x = 136.6 and x = 263.4.
+ * Each side is inset by 0.5 units into the 3.2-unit stroke band so the ink
+ * contour covers the fill perimeter with zero outer bleed and zero inner gap,
+ * while stopping cleanly above the solid glass base curve.
  */
 
-export const LIQUID_CLIP_PATH = "M122 108L142 300L258 300L277 108Z";
+export const LIQUID_CLIP_PATH =
+  "M119.5 122C142 115 258 115 280.5 122L262.9 298C248 304 152 304 137.1 298Z";
 
-/** Top of the liquid, in viewBox units. The surface is a straight edge — this
- *  tumbler is drawn flat-on, so a meniscus ellipse would read as a mistake. */
-export const LIQUID_TOP = 108;
+/** Top of the liquid clip bounding box (upper meniscus arc peak). */
+export const LIQUID_TOP = 115;
 
-/** Bottom of the fill: the upper line of the base band, less a hair. */
-export const LIQUID_BOTTOM = 300;
+/** Bottom of the liquid clip bounding box (lower floor arc curve). */
+export const LIQUID_BOTTOM = 305;

@@ -1,10 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Pillar glyph. Sits at 24px inside a 56px circle, so it is five lobes and
-       a centre and nothing else. Anything finer turns to mud at that size. -->
-  <path d="M100 30C117 30 130 43 130 59C130 75 116 85 100 85C84 85 70 75 70 59C70 43 83 30 100 30Z"/>
-  <path d="M100 30C117 30 130 43 130 59C130 75 116 85 100 85C84 85 70 75 70 59C70 43 83 30 100 30Z" transform="rotate(72 100 100)"/>
-  <path d="M100 30C117 30 130 43 130 59C130 75 116 85 100 85C84 85 70 75 70 59C70 43 83 30 100 30Z" transform="rotate(144 100 100)"/>
-  <path d="M100 30C117 30 130 43 130 59C130 75 116 85 100 85C84 85 70 75 70 59C70 43 83 30 100 30Z" transform="rotate(216 100 100)"/>
-  <path d="M100 30C117 30 130 43 130 59C130 75 116 85 100 85C84 85 70 75 70 59C70 43 83 30 100 30Z" transform="rotate(288 100 100)"/>
-  <path d="M84 100A16 16 0 1 0 116 100A16 16 0 1 0 84 100Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g data-tb="primary" stroke-width="1.35">
+    <path d="M20.2 24A3.8 3.8 0 1 0 27.8 24A3.8 3.8 0 1 0 20.2 24Z"/>
+    <path d="M21.5 20C20 14 21 8.5 24 7C27 8.5 28 14 26.5 20"/>
+    <path d="M27.4 21.8C32 17.8 37.5 17.5 40 20C39.2 23 34.2 26 28 26.5"/>
+    <path d="M26.8 27C30.5 32 32.5 37.2 30.2 39.8C27 39.8 24 35.2 23.6 28"/>
+    <path d="M21.5 27.5C19 33 16 38 13.5 37.5C11.8 35 14.5 29.8 19.8 25.5"/>
+    <path d="M20 22.8C14 22.2 8.8 20.5 8 17.5C10.5 15.2 16 17 20.6 20.8"/>
+  </g>
+  <g data-tb="detail" stroke-width="0.85" stroke-opacity="0.72">
+    <path d="M24 12.5V18.5"/>
+    <path d="M34 21.2L29.2 23"/>
+    <path d="M28 33.8L25.5 29"/>
+    <path d="M16.5 32L20 27.8"/>
+    <path d="M13.5 19L18.8 21"/>
+    <path d="M24 24l0.2 0.2"/>
+  </g>
 </svg>

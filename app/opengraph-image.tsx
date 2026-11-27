@@ -8,6 +8,7 @@ import {
   FILIGREE_VIEWBOX,
 } from "@/components/brand/paths";
 
+export const dynamic = "force-static";
 export const alt = "Terra Bloom — Botanical teas and herbal infusions, Jaipur";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

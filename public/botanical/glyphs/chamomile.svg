@@ -1,20 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Derived from specimens/chamomile.svg: the same ray floret and disc, with
-       the stem and leaf dropped and the ray count cut from eighteen to twelve.
-       Eighteen closes up into a solid ring at 64px. 13 paths. -->
-  <g transform="translate(100 100) scale(1.22) translate(-199 -114)">
-    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z"/>
-    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(30 199 114)"/>
-    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(60 199 114)"/>
-    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(90 199 114)"/>
-    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(120 199 114)"/>
-    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(150 199 114)"/>
-    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(180 199 114)"/>
-    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(210 199 114)"/>
-    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(240 199 114)"/>
-    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(270 199 114)"/>
-    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(300 199 114)"/>
-    <path d="M195 88C190 74 191 58 199 50C207 58 208 74 203 88C201 89 197 89 195 88Z" transform="rotate(330 199 114)"/>
-    <path d="M170 132C166 112 178 94 199 94C220 94 232 112 228 132C216 141 182 141 170 132Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g data-tb="primary" stroke-width="1.35">
+    <path d="M23 31C22.6 35.5 21.4 39.5 19.5 43.5"/>
+    <path d="M18 22.5C17.5 18 20.2 15 24 15C27.8 15 30.5 18 30 22.5C27.6 24.4 20.4 24.4 18 22.5Z"/>
+    <path d="M22.5 15C22 10.5 22.8 7 24 6.5C25.2 7 26 10.5 25.5 15"/>
+    <path d="M27 16C29.5 12 32.5 9.5 34.5 10C35.2 11.8 33 15 29 17.5"/>
+    <path d="M29.5 18.5C34 16.5 38.5 16.5 40.5 18C39.8 20 35.5 21 30 20.5"/>
+    <path d="M29.8 21.5C34.5 22 39 24 40 26.2C38.2 27.6 33.8 26.2 29 23.2"/>
+    <path d="M28.2 23.8C31.2 27.5 33 32 32.2 34.2C30 34.2 27.4 30.5 26 24.5"/>
+    <path d="M25 24.2C26.2 29 26.5 34 25.2 36.2C23.5 35.8 22.8 30.8 23.2 24.2"/>
+    <path d="M21.8 24C20.2 28.5 17.5 32.2 15.6 32.4C14.8 30.4 16.6 26.6 19.8 23"/>
+    <path d="M19 22.8C14.5 25.4 10.2 26.6 8.4 25.2C9 23 13 21.4 18.2 21"/>
+    <path d="M18.2 20.2C13.5 19.6 9 18 8 15.8C9.8 14.4 14.2 15.8 18.8 18.2"/>
+    <path d="M20 17C16.8 13.5 14.5 9.8 15.4 8.2C17.4 8 20.2 11.2 21.8 15.5"/>
+  </g>
+  <g data-tb="detail" stroke-width="0.85" stroke-opacity="0.72">
+    <path d="M21 20.5C22.8 21.6 25.4 21.6 27.2 20.5"/>
+    <path d="M22.2 18.2l0.2 0.2"/>
+    <path d="M25.6 18.4l0.2 0.2"/>
+    <path d="M24 19.8l0.2 0.2"/>
   </g>
 </svg>

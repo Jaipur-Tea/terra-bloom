@@ -4,6 +4,7 @@ import DrawSVG from "@/components/motion/DrawSVG";
 import {
   CUP_BLOOM,
   CUP_BODY_PATHS,
+  CUP_DETAIL_PATHS,
   CUP_SPRIG_PATHS,
   CUP_VIEWBOX,
 } from "./paths";
@@ -21,21 +22,6 @@ type CupMarkProps = {
   title?: string;
 };
 
-function Bloom() {
-  return (
-    <>
-      {CUP_BLOOM.rotations.map((deg) => (
-        <path
-          key={deg}
-          d={CUP_BLOOM.petal}
-          transform={deg ? `rotate(${deg} 100 44)` : undefined}
-        />
-      ))}
-      <path d={CUP_BLOOM.centre} />
-    </>
-  );
-}
-
 /** The footed teacup mark. Inherits `currentColor`, so set text colour on a
  *  parent rather than passing a fill. */
 export default function CupMark({
@@ -46,12 +32,28 @@ export default function CupMark({
   strokeWidth = 3,
   title,
 }: CupMarkProps) {
+  const detailStroke = Number((strokeWidth * 0.6).toFixed(2));
+  const sprigStroke = Number((strokeWidth * 0.78).toFixed(2));
+  const centreStroke = Number((strokeWidth * 0.75).toFixed(2));
+
   const body = (
     <>
-      {[...CUP_BODY_PATHS, ...CUP_SPRIG_PATHS].map((d) => (
-        <path key={d} d={d} />
-      ))}
-      <Bloom />
+      <g>
+        {CUP_BODY_PATHS.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </g>
+      <g strokeWidth={detailStroke} strokeOpacity={0.72}>
+        {CUP_DETAIL_PATHS.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </g>
+      <g strokeWidth={sprigStroke}>
+        {CUP_SPRIG_PATHS.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </g>
+      <path d={CUP_BLOOM.centre} strokeWidth={centreStroke} />
     </>
   );
 

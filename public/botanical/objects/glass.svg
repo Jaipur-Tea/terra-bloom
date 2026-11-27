@@ -1,15 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Traced from reference/glass-source.jpeg. Centreline, five open strokes.
-       Flat-fronted tumbler: the rim is a straight line, not an ellipse, so the
-       liquid surface is a straight edge too.
-
-       The horizontal line at y=302 is the top of the base thickness. The liquid
-       clip path in components/product/glassGeometry.ts stops there, NOT at the
-       outer base at y=323 — otherwise the gradient fills the solid glass
-       bottom. Change one and you must change the other. -->
-  <path d="M119 98L280 98"/>
-  <path d="M119 98L141 312"/>
-  <path d="M280 98L258 312"/>
-  <path d="M141 312C141 319 146 323 153 323L246 323C253 323 258 319 258 312"/>
-  <path d="M139 302L260 302"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g data-tb="back" stroke-width="2" stroke-opacity="0.82">
+    <path d="M116 92A84 11 0 0 1 284 92"/>
+    <path d="M119.5 122C142 115 258 115 280.5 122" stroke-width="1" stroke-opacity="0.32"/>
+    <path d="M137 298C152 304 248 304 263 298" stroke-opacity="0.85"/>
+  </g>
+  <g data-tb="body" stroke-width="3.2">
+    <path d="M116 92L138 312"/>
+    <path d="M284 92L262 312"/>
+    <path d="M138 312C138 320 144 326 154 326C176 329 224 329 246 326C256 326 262 320 262 312"/>
+    <path d="M116 92A84 11 0 0 0 284 92"/>
+  </g>
+  <g data-tb="refraction">
+    <path d="M123 93A77 8.5 0 0 0 277 93" stroke-width="1.15" stroke-opacity="0.52"/>
+    <path d="M145 312C164 318 236 318 255 312" stroke-width="1.25" stroke-opacity="0.52"/>
+    <path d="M152 320C172 323 228 323 248 320" stroke-width="1" stroke-opacity="0.4"/>
+    <path d="M119.5 122C142 129.5 258 129.5 280.5 122" stroke-width="1.3" stroke-opacity="0.55"/>
+    <path d="M129 132L145 288" stroke-width="1.15" stroke-opacity="0.45"/>
+    <path d="M136 144L141 194" stroke-width="0.9" stroke-opacity="0.35"/>
+    <path d="M270 138L257 268" stroke-width="0.95" stroke-opacity="0.38"/>
+  </g>
 </svg>

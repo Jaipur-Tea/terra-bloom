@@ -72,9 +72,8 @@ export default function GlobalError({
             >
               Try again
             </button>
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- global-error replaces the root layout, so full document navigation is needed to recover */}
             <a
-              href="/"
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`}
               style={{
                 color: "#6b1f35",
                 textDecoration: "underline",

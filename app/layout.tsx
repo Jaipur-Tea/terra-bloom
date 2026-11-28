@@ -4,7 +4,6 @@ import ScrollProvider from "@/components/motion/ScrollProvider";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import {
-  BUSINESS_ADDRESS_LINES,
   INSTAGRAM_URL,
   WHATSAPP_PRIMARY,
 } from "@/content/products";
@@ -42,19 +41,11 @@ const NO_SCRIPT_CSS =
 
 const ORGANIZATION_JSON_LD = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": ["Organization", "LocalBusiness"],
+  "@type": "Organization",
   name: SITE_NAME,
   url: SITE_URL,
   description: SITE_DESCRIPTION,
   telephone: `+${WHATSAPP_PRIMARY}`,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: `${BUSINESS_ADDRESS_LINES[0]}, ${BUSINESS_ADDRESS_LINES[1]}`,
-    addressLocality: "Jaipur",
-    addressRegion: "RJ",
-    postalCode: "302021",
-    addressCountry: "IN",
-  },
   sameAs: [INSTAGRAM_URL],
 }).replace(/</g, "\\u003c");
 

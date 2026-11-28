@@ -3,7 +3,6 @@ import CupMark from "@/components/brand/CupMark";
 import Filigree from "@/components/brand/Filigree";
 import { LEGAL_LINKS } from "./nav-links";
 import {
-  BUSINESS_ADDRESS_LINES,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
   WHATSAPP_NUMBERS,
@@ -51,13 +50,6 @@ export default function Footer() {
               </a>
             </li>
           </ul>
-          <address className="mt-4 text-base text-tb-ink/80 not-italic">
-            {BUSINESS_ADDRESS_LINES.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </address>
         </div>
 
         <div>

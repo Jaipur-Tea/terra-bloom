@@ -201,11 +201,10 @@ There is no cart, no checkout, no payment integration. Every purchase CTA opens 
 with a pre-filled message.
 
 ```ts
-export const WHATSAPP_PRIMARY = "919413238457";
-export const WHATSAPP_SECONDARY = "919571095840";
+export const WHATSAPP_PRIMARY = "919571095840";
 ```
 
-Primary number on all product CTAs. Both listed in the footer and on Contact.
+Primary WhatsApp number used on all product CTAs, Footer, and Contact.
 
 ```ts
 const href = `https://wa.me/${WHATSAPP_PRIMARY}?text=${encodeURIComponent(
@@ -215,7 +214,6 @@ const href = `https://wa.me/${WHATSAPP_PRIMARY}?text=${encodeURIComponent(
 
 Button label: **"Order on WhatsApp"**. Not "Buy now", not "Add to cart".
 
-Business address for the footer: A 32, Bhan Nagar, Queen's Road, Jaipur 302021.
 Instagram: `@terrabloom_jaipur`.
 Do not add an FSSAI licence field — it is deliberately out of scope for now.
 

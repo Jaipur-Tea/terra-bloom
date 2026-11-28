@@ -17,23 +17,15 @@
 export const PENDING = "—" as const;
 export type Pending = typeof PENDING;
 
-export const WHATSAPP_PRIMARY = "919413238457";
-export const WHATSAPP_SECONDARY = "919571095840";
+export const WHATSAPP_PRIMARY = "919571095840";
 
-/** Display form for the numbers above. Kept beside them so they cannot drift. */
+/** Display form for the WhatsApp number above. Kept beside it so it cannot drift. */
 export const WHATSAPP_NUMBERS = [
-  { digits: WHATSAPP_PRIMARY, display: "+91 94132 38457" },
-  { digits: WHATSAPP_SECONDARY, display: "+91 95710 95840" },
+  { digits: WHATSAPP_PRIMARY, display: "+91 95710 95840" },
 ] as const;
 
 export const INSTAGRAM_HANDLE = "@terrabloom_jaipur";
 export const INSTAGRAM_URL = "https://www.instagram.com/terrabloom_jaipur/";
-
-export const BUSINESS_ADDRESS_LINES = [
-  "A 32, Bhan Nagar",
-  "Queen's Road",
-  "Jaipur 302021",
-] as const;
 
 export const CURRENCY_SYMBOL = "₹";
 

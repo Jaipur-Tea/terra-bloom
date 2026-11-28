@@ -3,7 +3,6 @@ import CopyButton from "@/components/contact/CopyButton";
 import PageHeader from "@/components/layout/PageHeader";
 import Reveal from "@/components/motion/Reveal";
 import {
-  BUSINESS_ADDRESS_LINES,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
   WHATSAPP_NUMBERS,
@@ -13,13 +12,11 @@ import {
 
 export const metadata: Metadata = {
   title: "Contact — Terra Bloom",
-  description:
-    "Reach Terra Bloom on WhatsApp or Instagram. A 32, Bhan Nagar, Queen's Road, Jaipur 302021.",
+  description: "Reach Terra Bloom in Jaipur on WhatsApp or Instagram.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact — Terra Bloom",
-    description:
-      "Reach Terra Bloom on WhatsApp or Instagram. A 32, Bhan Nagar, Queen's Road, Jaipur 302021.",
+    description: "Reach Terra Bloom in Jaipur on WhatsApp or Instagram.",
     url: "/contact",
   },
 };
@@ -56,8 +53,6 @@ const QUICK_ENQUIRIES = [
  * a closed door.
  */
 export default function ContactPage() {
-  const fullAddress = BUSINESS_ADDRESS_LINES.join(", ");
-
   return (
     <section className="bg-tb-paper pt-28 pb-14 lg:pt-32 lg:pb-20">
       <div className="mx-auto max-w-[76rem] px-6 md:px-10">
@@ -106,7 +101,7 @@ export default function ContactPage() {
                 WhatsApp
               </h2>
               <ul className="mt-6 space-y-4">
-                {WHATSAPP_NUMBERS.map((number, i) => (
+                {WHATSAPP_NUMBERS.map((number) => (
                   <li key={number.digits} className="flex flex-wrap items-center gap-3">
                     <a
                       href={whatsappHref(number.digits)}
@@ -116,20 +111,22 @@ export default function ContactPage() {
                     >
                       {number.display}
                     </a>
-                    {i === 0 ? (
-                      <CopyButton
-                        value={number.display}
-                        label="Copy WhatsApp number"
-                      />
-                    ) : null}
+                    <CopyButton
+                      value={number.display}
+                      label="Copy WhatsApp number"
+                    />
                   </li>
                 ))}
               </ul>
+            </div>
+          </Reveal>
 
-              <h2 className="smallcaps mt-12 text-xs tracking-[0.16em] text-tb-maroon">
+          <Reveal delay={80}>
+            <div>
+              <h2 className="smallcaps text-xs tracking-[0.16em] text-tb-maroon">
                 Instagram
               </h2>
-              <p className="mt-5">
+              <p className="mt-6">
                 <a
                   href={INSTAGRAM_URL}
                   target="_blank"
@@ -139,24 +136,6 @@ export default function ContactPage() {
                   {INSTAGRAM_HANDLE}
                 </a>
               </p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <div>
-              <h2 className="smallcaps text-xs tracking-[0.16em] text-tb-maroon">
-                Address
-              </h2>
-              <address className="mt-6 font-display text-xl leading-[1.5] font-light text-tb-ink not-italic">
-                {BUSINESS_ADDRESS_LINES.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-              </address>
-              <div className="mt-4">
-                <CopyButton value={fullAddress} label="Copy address" />
-              </div>
             </div>
           </Reveal>
         </div>

@@ -171,7 +171,7 @@ Verified via `package.json`, `npm ls --depth=0`, `node -v`, and `npm.cmd -v`:
 - **Backend / API Routes:** **None.** Zero files under `app/api/`, zero Server Actions, zero Route Handlers, zero database connections, zero authentication, zero `<form>` elements.
 - **CMS / MDX:** **None.** `CLAUDE.md:58` specifies *"TypeScript data files + MDX for long prose"*, yet `content/copy/` is empty and no MDX packages (`@next/mdx`, `next-mdx-remote`, `contentlayer`) are installed. Prose lives as string arrays in `content/products.ts` and `app/story/page.tsx:19-25`.
 - **Analytics / Third-Party Scripts:** **None.** Deliberately omitted (`CLAUDE.md:62`, `app/(legal)/privacy/page.tsx:41-45`).
-- **E-Commerce / Checkout:** **WhatsApp-only deep links** (`content/products.ts:20-27,258-267`). Clicking `"Order on WhatsApp"` opens `https://wa.me/919413238457?text=Hi%20Terra%20Bloom%2C%20I'd%20like%20to%20order%20...` in a new tab. No cart, no multi-item ordering, no payment gateway.
+- **E-Commerce / Checkout:** **WhatsApp-only deep links** (`content/products.ts:20-27,258-267`). Clicking `"Order on WhatsApp"` opens `https://wa.me/919571095840?text=Hi%20Terra%20Bloom%2C%20I'd%20like%20to%20order%20...` in a new tab. No cart, no multi-item ordering, no payment gateway.
 
 ### 1.4 Configuration, Environment & Documentation Audit
 
@@ -295,13 +295,13 @@ flowchart TD
     Header --> Shop["/shop (3 ProductCards)"]
     Header --> Story["/story (Placeholder Narrative)"]
     Header --> Brewing["/brewing (5 Principles + Tea Table)"]
-    Header --> Contact["/contact (2x WhatsApp + IG + Jaipur Address)"]
+    Header --> Contact["/contact (WhatsApp + IG)"]
     Home -->|HomeHero CTA| Shop
     Home -->|Collection Cards| Tea["/tea/[slug] (Butterfly Pea | Sleeping Beauty | Chamomile)"]
     Shop -->|ProductCards| Tea
     Brewing -->|Table Tea Links| Tea
     Tea -->|SiblingTeas| Tea
-    Tea -->|OrderSection: Size Radio 10g/30g| WA["External: wa.me/919413238457?text=Hi Terra Bloom..."]
+    Tea -->|OrderSection: Size Radio 10g/30g| WA["External: wa.me/919571095840?text=Hi Terra Bloom..."]
     Home -->|InstagramInvite| IG["External: instagram.com/terrabloom_jaipur"]
     Footer["Footer (3 Columns)"] --> Contact
     Footer --> Legal["/(legal)/privacy | /terms | /shipping (14 PolicyGap boxes)"]
@@ -506,7 +506,7 @@ Measured directly from `.next/static/chunks/` webpack/Next 16 output:
 
 | File(s) | Exact Upgrade Specification |
 |---|---|
-| `components/order/WhatsAppBagProvider.tsx` + `OrderBagDrawer.tsx` *(new)* | Client-only `localStorage`-persisted **WhatsApp Order Bag** (zero backend, zero checkout): lets visitors combine sizes across multiple teas (e.g., `1× Butterfly Pea (30 g) + 1× Sleeping Beauty (10 g)` or a 1-click **"Order All Three Tasting Trio"** bundle) and compiles a formatted multi-line WhatsApp order summary with estimated INR subtotal (`₹...`) into a single `https://wa.me/919413238457?text=...` message. |
+| `components/order/WhatsAppBagProvider.tsx` + `OrderBagDrawer.tsx` *(new)* | Client-only `localStorage`-persisted **WhatsApp Order Bag** (zero backend, zero checkout): lets visitors combine sizes across multiple teas (e.g., `1× Butterfly Pea (30 g) + 1× Sleeping Beauty (10 g)` or a 1-click **"Order All Three Tasting Trio"** bundle) and compiles a formatted multi-line WhatsApp order summary with estimated INR subtotal (`₹...`) into a single `https://wa.me/919571095840?text=...` message. |
 | `components/product/StickyOrderBar.tsx` *(new)* | Lightweight mobile sticky bottom bar on `/tea/[slug]` showing selected tea, active size pill (`10 g · ₹150` / `30 g · ₹400`), and `"Order on WhatsApp"` / `"+ Add to Bag"` CTA once past the hero — eliminating the 8,800px scroll wall. |
 | `app/opengraph-image.tsx` + `app/tea/[slug]/opengraph-image.tsx` + `app/icon.svg` + `app/robots.ts` + `app/sitemap.ts` *(new)* | Build-time Satori OG images rendering Terra Bloom's paper background, maroon Cormorant title, gold filigree, and tea accent band for instant rich link previews inside WhatsApp & Instagram DMs; add SVG favicon, `robots.txt`, and `sitemap.xml`. |
 | `app/(legal)/*` | Keep `PolicyGap` alerts invisible behind launch gate checklist until owner confirms clauses, then replace all 14 blocks with crisp, collapsible or scannable Jaipur boutique policies. |

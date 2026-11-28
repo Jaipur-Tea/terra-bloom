@@ -157,9 +157,8 @@ Include the covered-cup point properly here: an uncovered steep lets the aromati
 evaporate and gives a flatter cup. It is the most useful thing on the page.
 
 ### Contact — `/contact`
-No form — you have no backend and no email service. Both WhatsApp numbers as `wa.me`
-links, formatted `+91 94132 38457` and `+91 95710 95840`, Instagram, and the address
-`A 32, Bhan Nagar, Queen's Road, Jaipur 302021`.
+No form — you have no backend and no email service. WhatsApp `wa.me`
+link formatted `+91 95710 95840` and Instagram (`@terrabloom_jaipur`).
 
 Opening hours are unknown: **omit the field entirely**, do not invent hours, and flag it in
 your summary as something the owner should supply.
